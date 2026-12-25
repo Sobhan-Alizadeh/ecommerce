@@ -1,0 +1,126 @@
+:root {
+    --primary-bg: ;  
+    --form-bg: rgba(255,255,255,0.13);
+    --input-bg: rgba(255,255,255,0.07);
+}
+
+@font-face {
+	font-family: Yekan Bakh FaNum;
+	font-style: normal;
+	font-weight: bold;
+	font-stretch: normal;
+	src: url('../fonts/woff/YekanBakhFaNum-Bold.woff') format('woff'),   
+	url('../fonts/woff2/YekanBakhFaNum-Bold.woff2') format('woff2'); 
+}
+
+html {
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+body {
+    width: 100vw;
+    font-family: Yekan Bakh Fanum;
+    font-size: 16px;
+    background-image: url(../img/login-background.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #000;
+    margin: 0;
+}
+
+.container {
+    position: flex;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form {
+    width: 400px;
+    background-color: var(--form-bg, rgba(255,255,255,0.13));
+    border: 2px solid var(--form-bg, rgba(255,255,255,0.13));
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.5 );
+}
+
+form {
+    width: 100%;
+    margin: 0;
+    padding: 50px 35px 35px;
+    backdrop-filter: blur(10px);
+}
+
+.form__title {
+    font-size: 32px;
+    text-align: center;
+    margin: 0;
+}
+
+input, button {
+    font-family: inherit;
+    border: none;
+    outline: none;
+}
+
+.form__input-section {
+    width: 100%;
+}
+
+.form__input {
+    margin-top: 24px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+input {
+    width: 100%;
+    height: 50px;
+    background-color: rgba(0, 0, 0, 0.063);
+    backdrop-filter: blur(20px);
+    border-radius: 5px;
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 300;   
+    color: #000;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+input::placeholder {
+    color: #000;
+}
+
+.form__submit-section {
+    margin-top: 50px;
+}
+
+.form__submit-btn {
+    color: #173b65;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    width: 100%;
+    height: 100%;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px 0px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 5px;
+    cursor: pointer;
+}

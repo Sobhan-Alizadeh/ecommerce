@@ -1,0 +1,95 @@
+@font-face {
+	font-family: Yekan Bakh FaNum;
+	font-style: normal;
+	font-weight: 100;
+	font-stretch: normal;
+	src: url('../fonts/woff/YekanBakhFaNum-Thin.woff') format('woff'),   
+	url('../fonts/woff2/YekanBakhFaNum-Thin.woff2') format('woff2');		
+}
+
+@font-face {
+	font-family: Yekan Bakh FaNum;
+	font-style: normal;
+	font-weight: 300;
+	font-stretch: normal;
+	src: url('../fonts/woff/YekanBakhFaNum-Light.woff') format('woff'),   
+	url('../fonts/woff2/YekanBakhFaNum-Light.woff2') format('woff2');	
+}
+
+@font-face {
+	font-family: Yekan Bakh FaNum;
+	font-style: normal;
+	font-weight: normal;
+	font-stretch: normal;
+	src: url('../fonts/woff/YekanBakhFaNum-Regular.woff') format('woff'),   
+	url('../fonts/woff2/YekanBakhFaNum-Regular.woff2') format('woff2');		 
+}
+
+@font-face {
+	font-family: Yekan Bakh FaNum;
+	font-style: normal;
+	font-weight: 600;
+	font-stretch: normal;
+	src: url('../fonts/woff/YekanBakhFaNum-SemiBold.woff') format('woff'),   
+	url('../fonts/woff2/YekanBakhFaNum-SemiBold.woff2') format('woff2');		 
+}
+
+@font-face {
+	font-family: Yekan Bakh FaNum;
+	font-style: normal;
+	font-weight: bold;
+	font-stretch: normal;
+	src: url('../fonts/woff/YekanBakhFaNum-Bold.woff') format('woff'),   
+	url('../fonts/woff2/YekanBakhFaNum-Bold.woff2') format('woff2'); 
+}
+
+@font-face {
+	font-family: Yekan Bakh FaNum;
+	font-style: normal;
+	font-weight: 800;
+	font-stretch: normal;
+	src: url('../fonts/woff/YekanBakhFaNum-ExtraBold.woff') format('woff'),   
+	url('../fonts/woff2/YekanBakhFaNum-ExtraBold.woff2') format('woff2');		 
+}
+
+@font-face {
+	font-family: Yekan Bakh FaNum;
+	font-style: normal;
+	font-weight: 900;
+	font-stretch: normal;
+	src: url('../fonts/woff/YekanBakhFaNum-Black.woff') format('woff'),   
+	url('../fonts/woff2/YekanBakhFaNum-Black.woff2') format('woff2');		 
+}
+
+@font-face {
+	font-family: Yekan Bakh FaNum;
+	font-style: normal;
+	font-weight: 950;
+	font-stretch: normal;
+	src: url('../fonts/woff/YekanBakhFaNum-ExtraBlack.woff') format('woff'),   
+	url('../fonts/woff2/YekanBakhFaNum-ExtraBlack.woff2') format('woff2');		 
+}
+
+
+/* hover-linear-gradient */
+.hover-linear-gradient {
+	background: linear-gradient(0deg,rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 70%);
+}
+
+/* error message animation */
+@keyframes fade-down-up {
+	0% {
+		opacity: 0;
+		transform: translateY(-5px);
+	}
+
+	50% {
+		opacity: 1;
+		transform: translateY(5px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
