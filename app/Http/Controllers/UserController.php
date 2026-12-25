@@ -12,10 +12,10 @@ class UserController extends Controller
 {
     public function index() {
         $users = User::all();
-        return view('admin.listUser', ['users' => $users]);
+        return view('user.list', ['users' => $users]);
     }
     public function create() {
-        return view('admin.createUser');
+        return view('user.create');
     }
     public function insert(Request $request) {
         User::create($request->all());
@@ -23,7 +23,7 @@ class UserController extends Controller
     }
     public function edit(int $id) {
         $user = User::find($id);
-        return view('admin.editUser', ['user' => $user]);
+        return view('user.edit', ['user' => $user]);
     }
     public function update(Request $request) {
         $user = User::find($request->id);
@@ -37,7 +37,7 @@ class UserController extends Controller
     }
     public function search(Request $request) {
         $users = User::where('name', 'like', "%{$request->search}%")->orWhere('email', 'like', "%{$request->search}%")->get();
-        return view('admin.listUser', ["users" => $users]);
+        return view('user.list', ["users" => $users]);
     }
 
     public function signIn(){

@@ -1,39 +1,35 @@
 @extends('admin.panel')
 @section('panel')
-@section('title' , 'ایجاد کاربر')
+@section('title' , 'ایجاد دسته‌بندی')
 
-<div class="px-8 py-2 bg-red-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 exist_user" >{{session ('message_exist_user')}}</div>
-<div class="px-8 py-2 bg-green-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 insert_user" >{{session ('message_insert_user')}}</div>
+<div class="px-8 py-2 bg-red-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 exist_category" >{{session ('message_exist_category')}}</div>
+<div class="px-8 py-2 bg-green-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 insert_category" >{{session ('message_insert_category')}}</div>
 
 <div class="w-full min-h-screen bg-slate-50 p-4 md:p-8" dir="rtl">
     <div class="max-w-5xl mx-auto">
         <div class="flex items-center justify-between mb-6">
             <div>
-
                 <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
-                    <span>مدیریت کاربران</span>
+                    <span>مدیریت دسته‌بندی ها</span>
                     <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="m9 18 6-6-6-6"></path>
                     </svg>
-                    <span class="text-[#142033] font-semibold">ویرایش اطلاعات کاربر</span>
+                    <span class="text-[#142033] font-semibold">ایجاد دسته‌بندی جدید</span>
                 </div>
-
-
                 <h1 class="md:text-2xl text-lg font-extrabold text-slate-800">
-                    ویرایش اطلاعات کاربر
+                    ایجاد دسته‌بندی جدید
                 </h1>
-
             </div>
-            <a href="{{ url('user/list') }}" class="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition">
+            <a href="{{ url('category/list') }}" class="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition">
                 <span>بازگشت</span>
                 <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path d="M15 18l-6-6 6-6"></path>
                 </svg>
             </a>
         </div>
-        <form action="{{ url('user/update') }}" method="POST" class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+        <form action="{{ url('category/insert') }}" method="post" class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
             @csrf
-            <input type="hidden" name="id" autocomplete="off" value="{{ $user->id }}">
+            <input type="hidden" name="id" autocomplete="off">
             <div class="px-5 md:px-8 py-5 border-b border-slate-100 flex items-center gap-3">
                 <div class="size-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                     <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -42,7 +38,7 @@
                 </div>
                 <div>
                     <h2 class="font-bold text-slate-800 text-lg">
-                        مشخصات کاربر
+                        مشخصات دسته‌بندی
                     </h2>
 
                 </div>
@@ -51,27 +47,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
                     <div class="flex flex-col gap-2">
                         <label for="name" class="text-sm font-semibold text-slate-700">
-                             نام و نام خانوادگی
+                            نام
                             <span class="text-red-500">*</span>
                         </label>
-                        <input type="text" name="name" id="name" required placeholder="مثلاً  مهدی فلانی" value="{{ $user->name }}" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                        <input type="name" name="name" id="name" required placeholder="برای مثال گوشی هوشمند، لوازم خانگی و ..." class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
-                    <div class="flex flex-col gap-2">
-                        <label for="email" class="text-sm font-semibold text-slate-700">
-                            ایمیل
-                            <span class="text-red-500">*</span>
-                        </label>
-                        <input type="email" name="email" id="email" dir="ltr" placeholder="example@email.com" value="{{ $user->email }}" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
-                    </div>
-                    <div class="flex flex-col gap-2">
-                        <label for="password" class="text-sm font-semibold text-slate-700">
-                              رمز عبور
-                            <span class="text-red-500">*</span>
-                        </label>
-                        <input type="password" name="password" id="password" required dir="ltr" placeholder="حداقل 8 رقم" minlength="8" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
-                    </div>
-                   
-                    
                 </div>
             </div>
             <div class="px-5 md:px-8 py-5 bg-slate-50/80 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
@@ -84,7 +64,7 @@
                         پاک کردن
                     </button>
                     <button type="submit" class="flex-1 sm:flex-none px-7 py-3 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] shadow-lg shadow-blue-600/20 cursor-pointer transition">
-                        ثبت تغییرات
+                        ثبت دسته‌بندی
                     </button>
                 </div>
             </div>
@@ -93,32 +73,32 @@
 </div>
 
 <script>
-     let exist_user = document.querySelector('.exist_user')
-      @if (session ('message_exist_user'))
+     let exist_category = document.querySelector('.exist_category')
+      @if (session ('message_exist_category'))
       console.log('kkkk')
       setTimeout(() => {
-          exist_user.classList.remove('-translate-y-20')
+          exist_category.classList.remove('-translate-y-20')
           
           move_img('sign_up')
         }, 300);
         setTimeout(() => {
-          exist_user.classList.add('-translate-y-20')
+          exist_category.classList.add('-translate-y-20')
           
         
       }, 3000);
       
       
       @endif 
-     let insert_user = document.querySelector('.insert_user')
-      @if (session ('message_insert_user'))
+     let insert_category = document.querySelector('.insert_category')
+      @if (session ('message_insert_category'))
       console.log('kkkk')
       setTimeout(() => {
-          insert_user.classList.remove('-translate-y-20')
+          insert_category.classList.remove('-translate-y-20')
           
           move_img('sign_up')
         }, 300);
         setTimeout(() => {
-          insert_user.classList.add('-translate-y-20')
+          insert_category.classList.add('-translate-y-20')
           
         
       }, 3000);
@@ -126,8 +106,6 @@
       
       @endif 
 </script>
-
-
 
 
 @endsection

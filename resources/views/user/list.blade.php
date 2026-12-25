@@ -165,7 +165,7 @@
                     <path d="m20 20-4-4" />
                 </svg>
             </div>
-            <p class="font-bold text-[#00143A] text-sm">دسته‌ای پیدا نشد!</p>
+            <p class="font-bold text-[#00143A] text-sm">کاربری پیدا نشد!</p>
             <p class="text-xs text-slate-400 mt-2">عبارت دیگری را جست‌وجو کنید.</p>
         </div>
 
