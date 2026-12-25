@@ -12,6 +12,11 @@ Route::get('/', function () {
 });
 
 
+Route::get('/dashboard', function () {
+    return view('admin.panel');
+});
+
+
 Route::group([
     'prefix' => 'user',
     'controller' => UserController::class,

@@ -29,15 +29,12 @@
 
             {{-- لوگو --}}
             <div class="px-5 pt-6 pb-5">
-                <a href="#" target="_blank" class="flex items-center gap-3">
-
-                    <div
-                        class="size-11 rounded-2xl bg-[#FB9413] flex items-center justify-center shadow-lg shadow-[#FB9413]/20">
-                        <span class="text-white text-2xl font-black">R</span>
+                <a href="{{ url('/') }}" target="_blank" class="flex items-center gap-3">
+                    <div class="flex justify-center items-center p-2 bg-[#FB9413] rounded-[20px] [corner-shape:squircle]">
+                        <img src="{{ asset('img/mobilelogo.png') }}" alt="mehrnoosh-logo" class="size-10 rounded-xl [corner-shape:squircle]">
                     </div>
-
-                    <div class="flex flex-col">
-                        <span class="text-xl font-black tracking-wide">RINSO</span>
+                    <div class="flex flex-col justify-center items-center">
+                        <span class="text-xl font-black tracking-wide">Mehrnoosh</span>
                         <span class="text-[10px] text-slate-400 tracking-widest">PANEL MANAGEMENT</span>
                     </div>
                 </a>
@@ -78,7 +75,7 @@
 
                     <summary
                         class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
-                        {{ Route::is('pageCategory.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
+                        {{ Route::is('user.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
 
                         <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -114,7 +111,7 @@
 
                     <summary
                         class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
-                        {{ Route::is('pageCategory.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
+                        {{ Route::is('category.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
 
                         <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -150,7 +147,7 @@
 
                     <summary
                         class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
-                        {{ Route::is('pageCategory.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
+                        {{ Route::is('product.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
 
                         <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -197,7 +194,7 @@
                     </div>
 
                     <div>
-                        <p class="text-xs font-bold text-white">پنل مدیریت رینسو</p>
+                        <p class="text-xs font-bold text-white">قدرت گرفته از پنل مدیریت رینسو</p>
                         <p class="text-[10px] text-slate-500 mt-1">مدیریت هوشمند صفحه ها</p>
                     </div>
                 </div>
