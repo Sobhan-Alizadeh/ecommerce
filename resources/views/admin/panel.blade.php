@@ -5,14 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title')</title>
     <script src="{{ asset('scripts/tailwind.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
 </head>
 <style>
-    @import url({{ asset('assets/css/fontiran.css')}});
-
-    * {
-        font-family: IRANSansXFaNum;
-    }
-
     .transition_speed {
         transition: all 300ms ease-in;
     }
@@ -25,11 +20,7 @@
         transition: all 900ms ease-in;
     }
 </style>
-<body>
-    
-
-
-
+<body class="font-[Yekan_Bakh_FaNum]">
 
  <div class="w-full h-dvh min-h-screen flex justify-end">
 
@@ -106,7 +97,7 @@
                     </summary>
 
                     <div class="pr-5 pt-1 pb-2 space-y-1">
-                        <a href="{{url('user/create')}}"
+                        <a href="{{ url('user/create') }}"
                             class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
                             ایجاد کاربر جدید
                         </a>
@@ -119,12 +110,77 @@
                     </div>
                 </details>
 
+                <details class="group rounded-xl overflow-hidden" >
 
+                    <summary
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
+                        {{ Route::is('pageCategory.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
 
+                        <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="8" height="8" rx="2" />
+                            <rect x="13" y="3" width="8" height="5" rx="2" />
+                            <rect x="13" y="10" width="8" height="11" rx="2" />
+                            <rect x="3" y="13" width="8" height="8" rx="2" />
+                        </svg>
 
+                        <span class="text-sm font-medium">دسته‌بندی ها</span>
 
+                        <svg viewBox="0 0 24 24" class="size-4 mr-auto transition-transform group-open:rotate-180"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </summary>
 
+                    <div class="pr-5 pt-1 pb-2 space-y-1">
+                        <a href="{{url('category/create')}}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            ایجاد دسته‌بندی جدید
+                        </a>
 
+                        <a href="{{ url('category/list') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all
+                            bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            لیست دسته‌بندی ها
+                        </a>
+                    </div>
+                </details>
+                
+                <details class="group rounded-xl overflow-hidden" >
+
+                    <summary
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
+                        {{ Route::is('pageCategory.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
+
+                        <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="8" height="8" rx="2" />
+                            <rect x="13" y="3" width="8" height="5" rx="2" />
+                            <rect x="13" y="10" width="8" height="11" rx="2" />
+                            <rect x="3" y="13" width="8" height="8" rx="2" />
+                        </svg>
+
+                        <span class="text-sm font-medium">محصولات</span>
+
+                        <svg viewBox="0 0 24 24" class="size-4 mr-auto transition-transform group-open:rotate-180"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </summary>
+
+                    <div class="pr-5 pt-1 pb-2 space-y-1">
+                        <a href="{{ url('product/create') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            ایجاد محصول جدید
+                        </a>
+
+                        <a href="{{ url('product/list') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all
+                            bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            لیست محصولات
+                        </a>
+                    </div>
+                </details>
 
             </div>
 

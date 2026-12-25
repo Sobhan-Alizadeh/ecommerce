@@ -35,6 +35,10 @@ class UserController extends Controller
         $user->delete($id);
         return redirect('user/list');
     }
+    public function search(Request $request) {
+        $users = User::where('name', 'like', "%{$request->search}%")->orWhere('email', 'like', "%{$request->search}%")->get();
+        return view('admin.listUser', ["users" => $users]);
+    }
 
     public function signIn(){
         return view('login');

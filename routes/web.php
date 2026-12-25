@@ -11,21 +11,55 @@ Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/user/list', [UserController::class, 'index']);
-Route::post('/user/store', [UserController::class, 'store'])->withoutMiddleware([StoreIntendedUrl::class]);
-Route::get('/user/login', [UserController::class, 'signIn'])->withoutMiddleware([StoreIntendedUrl::class]);
-Route::get('/user/sign-up', [UserController::class, 'signUp'])->withoutMiddleware([StoreIntendedUrl::class]);
-Route::post('/user/login-check', [UserController::class, 'login'])->withoutMiddleware([StoreIntendedUrl::class]);
-Route::post('/user/logout', [UserController::class, 'logout'])->withoutMiddleware([StoreIntendedUrl::class]);
-Route::get('/user/create', [UserController::class, 'create']);
-Route::post('/user/insert', [UserController::class, 'insert']);
-Route::get('/user/edit/{id}', [UserController::class, 'edit']);
-Route::post('/user/update', [UserController::class, 'update']);
-Route::get('/user/delete/{id}', [UserController::class, 'delete']);
 
-Route::get('/product', [ProductController::class, 'index']);
+Route::group([
+    'prefix' => 'user',
+    'controller' => UserController::class,
+    'as' => 'user.',
+], function () {
+    Route::get('/list', ['index']);
+    Route::post('/store', ['store'])->withoutMiddleware([StoreIntendedUrl::class]);
+    Route::get('/login', ['signIn'])->withoutMiddleware([StoreIntendedUrl::class]);
+    Route::get('/sign-up', ['signUp'])->withoutMiddleware([StoreIntendedUrl::class]);
+    Route::post('/login-check', ['login'])->withoutMiddleware([StoreIntendedUrl::class]);
+    Route::post('/logout', ['logout'])->withoutMiddleware([StoreIntendedUrl::class]);
+    Route::get('/create', ['create']);
+    Route::post('/insert', ['insert']);
+    Route::get('/edit/{id}', ['edit']);
+    Route::post('/update', ['update']);
+    Route::get('/delete/{id}', ['delete']);
+    Route::get('/search', ['search']);
+});
+
+
+Route::group([
+    'prefix' => 'product',
+    'controller' => ProductController::class,
+    'as' => 'product.',
+], function () {
+    Route::get('/list', ['index']);
+    Route::get('/create', ['create']);
+    Route::post('/insert', ['insert']);
+    Route::get('/edit/{id}', ['edit']);
+    Route::post('/update', ['update']);
+    Route::get('/delete/{id}', ['delete']);
+    Route::get('/search', ['search']);
+});
 Route::get('/product/single', function () {
     return view('product.single');
 });
 
-Route::get('/category', [CategoryController::class, 'index']);
+
+Route::group([
+    'prefix' => 'category',
+    'controller' => CategoryController::class,
+    'as' => 'category.',
+], function () {
+    Route::get('/list', ['index']);
+    Route::get('/create', ['create']);
+    Route::post('/insert', ['insert']);
+    Route::get('/edit/{id}', ['edit']);
+    Route::post('/update', ['update']);
+    Route::get('/delete/{id}', ['delete']);
+    Route::get('/search', ['search']);
+});

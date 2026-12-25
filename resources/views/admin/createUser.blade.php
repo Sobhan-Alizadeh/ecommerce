@@ -9,8 +9,6 @@
     <div class="max-w-5xl mx-auto">
         <div class="flex items-center justify-between mb-6">
             <div>
-
-
                 <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
                     <span>مدیریت کاربران</span>
                     <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -18,14 +16,11 @@
                     </svg>
                     <span class="text-[#142033] font-semibold">ایجاد کاربر جدید</span>
                 </div>
-
-
                 <h1 class="md:text-2xl text-lg font-extrabold text-slate-800">
                     ایجاد کاربر جدید
                 </h1>
-
             </div>
-            <a href="https://rinso.ir/page-category/list" class="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition">
+            <a href="{{ url('user/list') }}" class="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition">
                 <span>بازگشت</span>
                 <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path d="M15 18l-6-6 6-6"></path>
@@ -71,8 +66,6 @@
                         </label>
                         <input type="password" name="password" id="password" required dir="ltr" placeholder="حداقل 8 رقم" minlength="8" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
-                   
-                    
                 </div>
             </div>
             <div class="px-5 md:px-8 py-5 bg-slate-50/80 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">

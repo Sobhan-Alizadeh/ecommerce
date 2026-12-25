@@ -24,7 +24,7 @@
                 </h1>
 
             </div>
-            <a href="https://rinso.ir/page-category/list" class="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition">
+            <a href="{{ url('user/list') }}" class="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition">
                 <span>بازگشت</span>
                 <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path d="M15 18l-6-6 6-6"></path>

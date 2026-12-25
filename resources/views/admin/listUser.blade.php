@@ -6,9 +6,7 @@
 
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-
         <div>
-
             <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
                 <span>مدیریت کاربران</span>
                 <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -19,13 +17,23 @@
             <h1 class="text-xl font-black text-[#00143A]">
                 لیست کاربران
             </h1>
-
         </div>
+
+        <form action="{{ url('user/search') }}" method="get" class="relative my-2 flex justify-between items-center gap-2 px-3">
+            <div class="flex items-center gap-2 bg-[#F5F7FC] rounded-xl px-3 shadow-md shadow-[#FF8000]/40">
+                <svg class="size-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path>
+                </svg>
+                <input type="text" name="search" placeholder="جست‌وجوی کاربر..." class="w-full h-11 bg-[#F5F7FC] border border-transparent outline-none rounded-xl text-sm transition">
+            </div>
+            <button type="submit" class="flex justify-center items-center px-4 py-2 bg-[#F5F7FC] text-slate-500 rounded-lg font-bold shadow-md shadow-[#FF8000]/40 active:translate-y-0.5 active:shadow-none active:bg-[#f1f5ff] cursor-pointer transition">جستجو</button>
+        </form>
 
         <a href="{{ url('user/create') }}"
             class="inline-flex items-center justify-center gap-2 px-5 py-3
                   rounded-xl bg-[#FF8000] hover:bg-[#e87500]
-                  text-white text-sm font-bold transition shadow-lg shadow-orange-500/10">
+                  text-white text-sm font-bold transition shadow-lg shadow-orange-500/15">
 
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 5v14M5 12h14" />
@@ -49,10 +57,10 @@
 
             <div>
                 <p class="text-xs text-slate-500">تعداد کل کاربران</p>
-                <h3  class="font-black text-[#00143A] mt-1 in-fa" id="few_user"></h3>
+                <h3 class="font-black text-[#00143A] mt-1 in-fa" id="few_user"></h3>
             </div>
         </div>
-   
+
     </div>
 
 
@@ -116,7 +124,7 @@
                                     </svg>
                                 </a>
 
-                                <a href="{{url('user/delete/' . $user -> id)}}"  class="size-9 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 flex justify-center items-center">
+                                <a href="{{url('user/delete/' . $user -> id)}}" class="size-9 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 flex justify-center items-center">
                                     <svg class="w-4 h-4 mx-auto" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="1.8">
                                         <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" />
@@ -130,7 +138,7 @@
                     @endforeach
                     @else
                     <div class="text-center py-14">
-                        
+
                         <div
                             class="size-16 rounded-2xl bg-[#F5F7FC] text-slate-400 flex items-center justify-center mx-auto mb-4">
                             <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -165,8 +173,7 @@
 
 </div>
 
-<div class="fixed w-full h-dvh top-0 right-0 bg-black/50 transition-all duration-300 flex justify-center items-center invisible opacity-0 z-99999"
->
+<div class="fixed w-full h-dvh top-0 right-0 bg-black/50 transition-all duration-300 flex justify-center items-center invisible opacity-0 z-99999">
     <div class="w-11/12 lg:w-1/3 p-5 rounded-xl bg-white flex flex-col items-center justify-center gap-4 lg:gap-8">
         <div class="size-16 rounded-full border-4 border-[#FF8000] border-t-4 border-t-white animate-spin"></div>
         <span class="lg:text-lg font-bold text-[#FF8000]">لطفا شکیبا باشید ...</span>
@@ -179,11 +186,10 @@
 
 
 <script>
-    let users =document.getElementById('users')
-    let few_user =document.getElementById('few_user')
+    let users = document.getElementById('users')
+    let few_user = document.getElementById('few_user')
     console.log(users.children.length)
     few_user.innerText = users.children.length
-
 </script>
 
 @endsection
