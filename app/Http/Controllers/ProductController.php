@@ -22,7 +22,9 @@ class ProductController extends Controller
         return view('product.create', ['categories' => $categories]);
     }
     public function insert(Request $request) {
-        Product::create($request->all());
+        $data = $request->all();
+        $data['isActive'] = $request->has('isActive');
+        Product::create($data);
         return redirect('product/list');
     }
     public function edit(int $id) {
@@ -31,8 +33,10 @@ class ProductController extends Controller
         return view('product.edit', ['product' => $product], ['categories' => $categories]);
     }
     public function update(Request $request) {
+        $data = $request->all();
+        $data['isActive'] = $request->has('isActive');
         $product = Product::find($request->id);
-        $product->update($request->all());
+        $product->update($data);
         return redirect('product/list');
     }
     public function delete(int $id) {

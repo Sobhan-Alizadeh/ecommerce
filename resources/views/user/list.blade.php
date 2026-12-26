@@ -138,7 +138,6 @@
                     @endforeach
                     @else
                     <div class="text-center py-14">
-
                         <div
                             class="size-16 rounded-2xl bg-[#F5F7FC] text-slate-400 flex items-center justify-center mx-auto mb-4">
                             <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"

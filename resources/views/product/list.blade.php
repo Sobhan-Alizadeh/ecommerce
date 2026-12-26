@@ -81,6 +81,7 @@
                         <th class="px-5 py-4 font-bold text-center">درصد تخفیف</th>
                         <th class="px-5 py-4 font-bold text-center">تعداد</th>
                         <th class="px-5 py-4 font-bold text-center">دسته‌بندی</th>
+                        <th class="px-5 py-4 font-bold text-center">نمایش در صفحه‌اصلی</th>
                         <th class="px-5 py-4 font-bold text-center">عملیات</th>
 
                     </tr>
@@ -92,7 +93,7 @@
                     <tr class="hover:bg-[#FAFBFD] transition">
 
                         <td class="px-5 py-4">
-                            <div class="flex items-center gap-3">
+                            <div class="text-center">
                                 <span class="text-sm font-bold text-[#00143A]">
                                     {{ $product -> name }}
                                 </span>
@@ -144,6 +145,16 @@
                                 @endforeach
                                 @if(!$isFound)
                                     بدون دسته‌بندی
+                                @endif
+                            </span>
+                        </td>
+
+                        <td class="px-5 py-4 text-center">
+                            <span class="inline-flex px-3 py-1 rounded-full {{$product->isActive ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600'}} text-[11px] font-bold">
+                                @if($product->isActive)
+                                ✔
+                                @else
+                                ✖
                                 @endif
                             </span>
                         </td>

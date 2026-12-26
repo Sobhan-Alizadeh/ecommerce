@@ -12,6 +12,7 @@ class Product extends Model
         'price',
         'discount',
         'stock',
-        'category_id'
+        'category_id',
+        'isActive'
     ];
 }

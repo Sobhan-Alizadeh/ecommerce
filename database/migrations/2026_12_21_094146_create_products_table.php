@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('discount')->nullable();
             $table->integer('stock');
             $table->integer('category_id')->nullable();
+            $table->boolean('isActive');
             $table->timestamps();
         });
     }
