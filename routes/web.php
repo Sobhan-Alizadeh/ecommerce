@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\RoleController;
 use App\Http\Middleware\StoreIntendedUrl;
 
 Route::get('/', function () {
@@ -59,6 +60,21 @@ Route::group([
     'prefix' => 'category',
     'controller' => CategoryController::class,
     'as' => 'category.',
+], function () {
+    Route::get('/list', 'index');
+    Route::get('/create', 'create');
+    Route::post('/insert', 'insert');
+    Route::get('/edit/{id}', 'edit');
+    Route::post('/update', 'update');
+    Route::get('/delete/{id}', 'delete');
+    Route::get('/search', 'search');
+});
+
+
+Route::group([
+    'prefix' => 'role',
+    'controller' => RoleController::class,
+    'as' => 'role.',
 ], function () {
     Route::get('/list', 'index');
     Route::get('/create', 'create');

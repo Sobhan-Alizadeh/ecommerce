@@ -75,7 +75,7 @@
 
                     <summary
                         class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
-                        {{ Route::is('user.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
+                        {{ Route::is('user.*') || Route::is('role.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
 
                         <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -94,15 +94,21 @@
                     </summary>
 
                     <div class="pr-5 pt-1 pb-2 space-y-1">
+                        <a href="{{url('user/list')}}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all
+                            bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            لیست کاربران
+                        </a>
+
                         <a href="{{ url('user/create') }}"
                             class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
                             ایجاد کاربر جدید
                         </a>
 
-                        <a href="{{url('user/list')}}"
-                            class="block px-4 py-2.5 rounded-lg text-xs transition-all
-                            bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
-                            لیست کاربران
+
+                        <a href="{{ url('role/list') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            لیست سطوح دسترسی کاربران
                         </a>
                     </div>
                 </details>
@@ -130,15 +136,15 @@
                     </summary>
 
                     <div class="pr-5 pt-1 pb-2 space-y-1">
-                        <a href="{{url('category/create')}}"
-                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
-                            ایجاد دسته‌بندی جدید
-                        </a>
-
                         <a href="{{ url('category/list') }}"
                             class="block px-4 py-2.5 rounded-lg text-xs transition-all
                             bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
                             لیست دسته‌بندی ها
+                        </a>
+                
+                        <a href="{{url('category/create')}}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            ایجاد دسته‌بندی جدید
                         </a>
                     </div>
                 </details>
@@ -166,15 +172,15 @@
                     </summary>
 
                     <div class="pr-5 pt-1 pb-2 space-y-1">
-                        <a href="{{ url('product/create') }}"
-                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
-                            ایجاد محصول جدید
-                        </a>
-
                         <a href="{{ url('product/list') }}"
                             class="block px-4 py-2.5 rounded-lg text-xs transition-all
                             bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
                             لیست محصولات
+                        </a>
+
+                        <a href="{{ url('product/create') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            ایجاد محصول جدید
                         </a>
                     </div>
                 </details>

@@ -78,6 +78,7 @@
                         <th class="px-5 py-4 font-bold">آیدی کاربر</th>
                         <th class="px-5 py-4 font-bold text-center">نام کاربر</th>
                         <th class="px-5 py-4 font-bold text-center">ایمیل</th>
+                        <th class="px-5 py-4 font-bold text-center">نوع سطح دسترسی کاربر</th>
                         <th class="px-5 py-4 font-bold text-center">عملیات</th>
 
                     </tr>
@@ -107,6 +108,12 @@
                         <td class="px-5 py-4 text-center">
                             <span class="inline-flex px-3 py-1 rounded-full bg-green-50 text-green-600 text-[11px] font-bold">
                                 {{$user -> email}}
+                            </span>
+                        </td>
+
+                        <td class="px-5 py-4 text-center">
+                            <span class="inline-flex px-3 py-1 rounded-full bg-gray-200 text-gray-600 text-[11px] font-bold">
+                                {{$user -> role}}
                             </span>
                         </td>
 

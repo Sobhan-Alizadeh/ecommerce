@@ -61,10 +61,21 @@
                     </div>
                     <div class="flex flex-col gap-2">
                         <label for="password" class="text-sm font-semibold text-slate-700">
-                              رمز عبور
+                            رمز عبور
                             <span class="text-red-500">*</span>
                         </label>
                         <input type="password" name="password" id="password" required dir="ltr" placeholder="حداقل 8 رقم" minlength="8" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="role" class="text-sm font-semibold text-slate-700">
+                            سطح دسترسی
+                            <!-- <span class="text-red-500">*</span> -->
+                        </label>
+                        <select name="role" id="role" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                            @foreach($roles as $role)
+                                <option value="{{ $role->name }}">{{ $role->name }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
             </div>

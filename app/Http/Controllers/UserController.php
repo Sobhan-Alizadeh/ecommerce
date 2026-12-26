@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -12,7 +13,8 @@ class UserController extends Controller
 {
     public function index() {
         $users = User::all();
-        return view('user.list', ['users' => $users]);
+        $roles = Role::all();
+        return view('user.list', ['users' => $users], ['roles' => $roles]);
     }
     public function create() {
         return view('user.create');
@@ -23,7 +25,8 @@ class UserController extends Controller
     }
     public function edit(int $id) {
         $user = User::find($id);
-        return view('user.edit', ['user' => $user]);
+        $roles = Role::all();
+        return view('user.edit', ['user' => $user], ['roles' => $roles]);
     }
     public function update(Request $request) {
         $user = User::find($request->id);
