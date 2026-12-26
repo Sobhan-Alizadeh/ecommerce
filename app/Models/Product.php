@@ -11,6 +11,7 @@ class Product extends Model
         'description',
         'price',
         'discount',
+        'final_price',
         'stock',
         'category_id',
         'isActive'

@@ -50,9 +50,7 @@ Route::group([
     Route::post('/update', 'update');
     Route::get('/delete/{id}', 'delete');
     Route::get('/search', 'search');
-});
-Route::get('/product/single', function () {
-    return view('product.single');
+    Route::get('/single', 'show');
 });
 
 

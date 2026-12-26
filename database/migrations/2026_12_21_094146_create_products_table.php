@@ -17,6 +17,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->unsignedBigInteger('price');
             $table->integer('discount')->nullable();
+            $table->unsignedBigInteger('final_price')->nullable();
             $table->integer('stock');
             $table->integer('category_id')->nullable();
             $table->boolean('isActive');
