@@ -182,7 +182,7 @@
     let roles = document.getElementById('roles')
     let few_role = document.getElementById('few_role')
     console.log(roles.children.length)
-    few_role.innerText = roles.children.length
+    few_role.innerText = roles.children.length - 1
 </script>
 
 @endsection

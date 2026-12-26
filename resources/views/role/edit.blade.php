@@ -48,16 +48,14 @@
                 </div>
             </div>
             <div class="p-5 md:p-8">
-                <div class="flex flex-col gap-2">
-                    <label for="role" class="text-sm font-semibold text-slate-700">
-                        سطح دسترسی
-                        <span class="text-red-500">*</span>
-                    </label>
-                    <select name="role" id="role" required class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
-                        @foreach($roles as $role)
-                        <option value="{{ $role->id }}">{{ $role->name }}</option>
-                        @endforeach
-                    </select>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
+                    <div class="flex flex-col  gap-2">
+                        <label for="name" class="text-sm font-semibold text-slate-700">
+                            نام سطح دسترسی
+                            <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="name" id="name" required placeholder="مثلا کاربر عادی" value="{{ $role->name }}" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                    </div>
                 </div>
             </div>
             <div class="px-5 md:px-8 py-5 bg-slate-50/80 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
