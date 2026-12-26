@@ -30,7 +30,15 @@ class UserController extends Controller
     }
     public function update(Request $request) {
         $user = User::find($request->id);
-        $user->update($request->all());
+        if(!($request->password)) {
+            $user->update([
+                $user->name = $request->name,
+                $user->email = $request->email,
+                $user->role = $request->role,
+            ]);
+        } else {
+            $user->update($request->all());
+        }
         return redirect('user/list');
     }
     public function delete(int $id) {

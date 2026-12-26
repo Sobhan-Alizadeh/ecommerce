@@ -66,9 +66,9 @@
                     <div class="flex flex-col gap-2">
                         <label for="password" class="text-sm font-semibold text-slate-700">
                             رمز عبور جدید
-                            <span class="text-red-500">*</span>
+                            <!-- <span class="text-red-500">*</span> -->
                         </label>
-                        <input type="password" name="password" id="password" minlength="8" dir="ltr" required placeholder="حداقل 8 رقم" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                        <input type="password" name="password" id="password" minlength="8" dir="ltr"placeholder="حداقل 8 رقم" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
                     <div class="flex flex-col gap-2">
                         <label for="role" class="text-sm font-semibold text-slate-700">
