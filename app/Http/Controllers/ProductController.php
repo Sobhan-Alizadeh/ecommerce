@@ -24,6 +24,11 @@ class ProductController extends Controller
     public function insert(Request $request) {
         $data = $request->all();
         $data['isActive'] = $request->has('isActive');
+        if($data['discount']) {
+            $data['final_price'] = $data['price'] - ($data['price'] * floatval($data['discount'] / 100));
+        } else {
+            $data['final_price'] = $data['price'];
+        }
         Product::create($data);
         return redirect('product/list');
     }
@@ -35,6 +40,11 @@ class ProductController extends Controller
     public function update(Request $request) {
         $data = $request->all();
         $data['isActive'] = $request->has('isActive');
+        if($data['discount']) {
+            $data['final_price'] = $data['price'] - ($data['price'] * floatval($data['discount'] / 100));
+        } else {
+            $data['final_price'] = $data['price'];
+        }
         $product = Product::find($request->id);
         $product->update($data);
         return redirect('product/list');
