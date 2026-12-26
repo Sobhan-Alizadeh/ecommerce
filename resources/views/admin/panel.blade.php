@@ -5,14 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title')</title>
     <script src="{{ asset('scripts/tailwind.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
 </head>
 <style>
-    @import url({{ asset('assets/css/fontiran.css')}});
-
-    * {
-        font-family: IRANSansXFaNum;
-    }
-
     .transition_speed {
         transition: all 300ms ease-in;
     }
@@ -25,11 +20,7 @@
         transition: all 900ms ease-in;
     }
 </style>
-<body>
-    
-
-
-
+<body class="font-[Yekan_Bakh_FaNum]">
 
  <div class="w-full h-dvh min-h-screen flex justify-end">
 
@@ -38,15 +29,12 @@
 
             {{-- لوگو --}}
             <div class="px-5 pt-6 pb-5">
-                <a href="#" target="_blank" class="flex items-center gap-3">
-
-                    <div
-                        class="size-11 rounded-2xl bg-[#FB9413] flex items-center justify-center shadow-lg shadow-[#FB9413]/20">
-                        <span class="text-white text-2xl font-black">R</span>
+                <a href="{{ url('/') }}" target="_blank" class="flex items-center gap-3">
+                    <div class="flex justify-center items-center p-2 bg-[#FB9413] rounded-[20px] [corner-shape:squircle]">
+                        <img src="{{ asset('img/mobilelogo.png') }}" alt="mehrnoosh-logo" class="size-10 rounded-xl [corner-shape:squircle]">
                     </div>
-
-                    <div class="flex flex-col">
-                        <span class="text-xl font-black tracking-wide">RINSO</span>
+                    <div class="flex flex-col justify-center items-center">
+                        <span class="text-xl font-black tracking-wide">Mehrnoosh</span>
                         <span class="text-[10px] text-slate-400 tracking-widest">PANEL MANAGEMENT</span>
                     </div>
                 </a>
@@ -87,7 +75,7 @@
 
                     <summary
                         class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
-                        {{ Route::is('pageCategory.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
+                        {{ Route::is('user.*') || Route::is('role.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
 
                         <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -106,25 +94,96 @@
                     </summary>
 
                     <div class="pr-5 pt-1 pb-2 space-y-1">
-                        <a href="{{url('user/create')}}"
-                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
-                            ایجاد کاربر جدید
-                        </a>
-
                         <a href="{{url('user/list')}}"
                             class="block px-4 py-2.5 rounded-lg text-xs transition-all
                             bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
                             لیست کاربران
                         </a>
+
+                        <a href="{{ url('user/create') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            ایجاد کاربر جدید
+                        </a>
+
+
+                        <a href="{{ url('role/list') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            لیست سطوح دسترسی کاربران
+                        </a>
                     </div>
                 </details>
 
+                <details class="group rounded-xl overflow-hidden" >
 
+                    <summary
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
+                        {{ Route::is('category.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
 
+                        <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="8" height="8" rx="2" />
+                            <rect x="13" y="3" width="8" height="5" rx="2" />
+                            <rect x="13" y="10" width="8" height="11" rx="2" />
+                            <rect x="3" y="13" width="8" height="8" rx="2" />
+                        </svg>
 
+                        <span class="text-sm font-medium">دسته‌بندی ها</span>
 
+                        <svg viewBox="0 0 24 24" class="size-4 mr-auto transition-transform group-open:rotate-180"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </summary>
 
+                    <div class="pr-5 pt-1 pb-2 space-y-1">
+                        <a href="{{ url('category/list') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all
+                            bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            لیست دسته‌بندی ها
+                        </a>
+                
+                        <a href="{{url('category/create')}}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            ایجاد دسته‌بندی جدید
+                        </a>
+                    </div>
+                </details>
+                
+                <details class="group rounded-xl overflow-hidden" >
 
+                    <summary
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
+                        {{ Route::is('product.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
+
+                        <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="8" height="8" rx="2" />
+                            <rect x="13" y="3" width="8" height="5" rx="2" />
+                            <rect x="13" y="10" width="8" height="11" rx="2" />
+                            <rect x="3" y="13" width="8" height="8" rx="2" />
+                        </svg>
+
+                        <span class="text-sm font-medium">محصولات</span>
+
+                        <svg viewBox="0 0 24 24" class="size-4 mr-auto transition-transform group-open:rotate-180"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </summary>
+
+                    <div class="pr-5 pt-1 pb-2 space-y-1">
+                        <a href="{{ url('product/list') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all
+                            bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            لیست محصولات
+                        </a>
+
+                        <a href="{{ url('product/create') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            ایجاد محصول جدید
+                        </a>
+                    </div>
+                </details>
 
             </div>
 
@@ -141,7 +200,7 @@
                     </div>
 
                     <div>
-                        <p class="text-xs font-bold text-white">پنل مدیریت رینسو</p>
+                        <p class="text-xs font-bold text-white">قدرت گرفته از پنل مدیریت رینسو</p>
                         <p class="text-[10px] text-slate-500 mt-1">مدیریت هوشمند صفحه ها</p>
                     </div>
                 </div>

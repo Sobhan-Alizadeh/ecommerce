@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -12,10 +13,12 @@ class UserController extends Controller
 {
     public function index() {
         $users = User::all();
-        return view('admin.listUser', ['users' => $users]);
+        $roles = Role::all();
+        return view('user.list', ['users' => $users], ['roles' => $roles]);
     }
     public function create() {
-        return view('admin.createUser');
+        $roles = Role::all();
+        return view('user.create', ['roles' => $roles]);
     }
     public function insert(Request $request) {
         User::create($request->all());
@@ -23,17 +26,30 @@ class UserController extends Controller
     }
     public function edit(int $id) {
         $user = User::find($id);
-        return view('admin.editUser', ['user' => $user]);
+        $roles = Role::all();
+        return view('user.edit', ['user' => $user], ['roles' => $roles]);
     }
     public function update(Request $request) {
         $user = User::find($request->id);
-        $user->update($request->all());
+        if(!($request->password)) {
+            $user->update([
+                $user->name = $request->name,
+                $user->email = $request->email,
+                $user->role = $request->role,
+            ]);
+        } else {
+            $user->update($request->all());
+        }
         return redirect('user/list');
     }
     public function delete(int $id) {
         $user = User::find($id);
-        $user->delete($id);
+        $user->delete();
         return redirect('user/list');
+    }
+    public function search(Request $request) {
+        $users = User::where('name', 'like', "%{$request->search}%")->orWhere('email', 'like', "%{$request->search}%")->get();
+        return view('user.list', ["users" => $users]);
     }
 
     public function signIn(){

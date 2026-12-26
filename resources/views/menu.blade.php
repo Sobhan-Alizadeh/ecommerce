@@ -171,7 +171,8 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                                 </svg>
                             </button>
-                            <p class="text-xl font-extrabold">پنل کاربری اینجاست!</p>
+                            <p class="text-xl font-extrabold absolute top-5">پنل کاربری اینجاست!</p>
+                            <a href="{{ url('dashboard') }}" class="p-2 bg-white rounded-[10px] shadow-lg shadow-blue-300/30 hover:font-bold active:bg-gray-100 active:shadow-none active:translate-y-0.5 transition">ورود به داشبورد حرفه‌ای</a>
                         </div>
                         <!-- bottom content -->
                         <form action="{{ url('user/logout') }}" method="POST" class="flex items-center justify-center">

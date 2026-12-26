@@ -2,15 +2,13 @@
 @section('panel')
 @section('title' , 'ایجاد کاربر')
 
-<div class="px-8 py-2 bg-red-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 exist_user" >{{session ('message_exist_user')}}</div>
-<div class="px-8 py-2 bg-green-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 insert_user" >{{session ('message_insert_user')}}</div>
+<div class="px-8 py-2 bg-red-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 exist_user">{{session ('message_exist_user')}}</div>
+<div class="px-8 py-2 bg-green-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 insert_user">{{session ('message_insert_user')}}</div>
 
 <div class="w-full min-h-screen bg-slate-50 p-4 md:p-8" dir="rtl">
     <div class="max-w-5xl mx-auto">
         <div class="flex items-center justify-between mb-6">
             <div>
-
-
                 <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
                     <span>مدیریت کاربران</span>
                     <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -18,14 +16,11 @@
                     </svg>
                     <span class="text-[#142033] font-semibold">ایجاد کاربر جدید</span>
                 </div>
-
-
                 <h1 class="md:text-2xl text-lg font-extrabold text-slate-800">
                     ایجاد کاربر جدید
                 </h1>
-
             </div>
-            <a href="https://rinso.ir/page-category/list" class="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition">
+            <a href="{{ url('user/list') }}" class="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition">
                 <span>بازگشت</span>
                 <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path d="M15 18l-6-6 6-6"></path>
@@ -52,7 +47,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
                     <div class="flex flex-col gap-2">
                         <label for="name" class="text-sm font-semibold text-slate-700">
-                             نام و نام خانوادگی
+                            نام و نام خانوادگی
                             <span class="text-red-500">*</span>
                         </label>
                         <input type="text" name="name" id="name" required placeholder="مثلاً  مهدی فلانی" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
@@ -66,13 +61,22 @@
                     </div>
                     <div class="flex flex-col gap-2">
                         <label for="password" class="text-sm font-semibold text-slate-700">
-                              رمز عبور
+                            رمز عبور
                             <span class="text-red-500">*</span>
                         </label>
                         <input type="password" name="password" id="password" required dir="ltr" placeholder="حداقل 8 رقم" minlength="8" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
-                   
-                    
+                    <div class="flex flex-col gap-2">
+                        <label for="role" class="text-sm font-semibold text-slate-700">
+                            سطح دسترسی
+                            <!-- <span class="text-red-500">*</span> -->
+                        </label>
+                        <select name="role" id="role" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                            @foreach($roles as $role)
+                            <option value="{{ $role->name }}">{{ $role->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
             </div>
             <div class="px-5 md:px-8 py-5 bg-slate-50/80 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
@@ -94,38 +98,32 @@
 </div>
 
 <script>
-     let exist_user = document.querySelector('.exist_user')
-      @if (session ('message_exist_user'))
-      console.log('kkkk')
-      setTimeout(() => {
-          exist_user.classList.remove('-translate-y-20')
-          
-          move_img('sign_up')
+    let exist_user = document.querySelector('.exist_user')
+    if(session('message_exist_user')) {
+        setTimeout(() => {
+            exist_user.classList.remove('-translate-y-20')
+
+            move_img('sign_up')
         }, 300);
         setTimeout(() => {
-          exist_user.classList.add('-translate-y-20')
-          
-        
-      }, 3000);
-      
-      
-      @endif 
-     let insert_user = document.querySelector('.insert_user')
-      @if (session ('message_insert_user'))
-      console.log('kkkk')
-      setTimeout(() => {
-          insert_user.classList.remove('-translate-y-20')
-          
-          move_img('sign_up')
+            exist_user.classList.add('-translate-y-20')
+
+
+        }, 3000);
+    }
+    let insert_user = document.querySelector('.insert_user')
+    if (session('message_insert_user')) {
+        setTimeout(() => {
+            insert_user.classList.remove('-translate-y-20')
+
+            move_img('sign_up')
         }, 300);
         setTimeout(() => {
-          insert_user.classList.add('-translate-y-20')
-          
-        
-      }, 3000);
-      
-      
-      @endif 
+            insert_user.classList.add('-translate-y-20')
+
+
+        }, 3000);
+    }
 </script>
 
 

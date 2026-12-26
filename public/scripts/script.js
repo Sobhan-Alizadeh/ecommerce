@@ -46,12 +46,10 @@ if(bg_darkener.classList.contains("invisible")) {
 const cartBtn = document.querySelector('#cart')
 const cartMenu = document.querySelector('#cart-menu')
 const cartCloseBtn = document.querySelector('#cart-x-button')
-
 cartBtn.addEventListener('click', function() {
     cartMenu.classList.remove("-left-100")
     cartMenu.classList.add("left-0")
 })
-
 cartCloseBtn.addEventListener('click', function() {
     cartMenu.classList.remove("left-0")
     cartMenu.classList.add("-left-100")
@@ -62,14 +60,12 @@ cartCloseBtn.addEventListener('click', function() {
 const panelBtn = document.querySelector('#user-panel')
 const panelMenu = document.querySelector('#user-panel-menu')
 const panelCloseBtn = document.querySelector('#user-panel-x-button')
-
 if(panelBtn) {
     panelBtn.addEventListener('click', function() {
         panelMenu.classList.remove("-left-100")
         panelMenu.classList.add("left-0")
     })
 }
-
 if(panelCloseBtn) {
     panelCloseBtn.addEventListener('click', function() {
         panelMenu.classList.remove("left-0")
@@ -78,18 +74,14 @@ if(panelCloseBtn) {
 }
 
 
-
-
 //--------BURGER MENU--------
 const burgerBtn = document.querySelector('#burger')
 const burgerMenu = document.querySelector('#burger-menu')
 const burgerCloseBtn = document.querySelector('#burger-x-button')
-
 burgerBtn.addEventListener('click', function() {
     burgerMenu.classList.remove("-right-100")
     burgerMenu.classList.add("right-0")
 })
-
 burgerCloseBtn.addEventListener('click', function() {
     burgerMenu.classList.remove("right-0")
     burgerMenu.classList.add("-right-100")
@@ -206,7 +198,6 @@ const slides3MaxIndex = slides3.length - slides3VisibleSlides
 const slides3Width = slides3[0].offsetWidth
 const slider3Style = getComputedStyle(slider3)
 const slider3Gap = parseFloat(slider3Style.columnGap)
-
 //showing the slides
 function showSlide3(index) {
     slider3.style.transform = `translateX(${index * (slides3Width + slider3Gap)}px)`
@@ -259,7 +250,6 @@ function openCategory1(c1) {
     mobileBtn.classList.toggle('text-white')
     c1.classList.toggle('bg-[#E9255A]')
     c1.classList.toggle('text-white')
-
     const laptopCategory = document.querySelector('#laptop-content')
     const mobileCategory = document.querySelector('#mobile-content')
     laptopCategory.classList.toggle('hidden')
@@ -267,6 +257,7 @@ function openCategory1(c1) {
     mobileCategory.classList.toggle('hidden')
     mobileCategory.classList.toggle('flex')
 }
+
 //--------HIDING & UNHIDING THE CATEGORIES (MOBILE & TABLET)--------
 function openCategory2(c2) {
     const laptopBtn = document.querySelector('#laptop-btn')
@@ -274,7 +265,6 @@ function openCategory2(c2) {
     laptopBtn.classList.toggle('text-white')
     c2.classList.toggle("bg-[#E9255A]")
     c2.classList.toggle("text-white")
-
     const mobileCategory = document.querySelector('#mobile-content')
     const laptopCategory = document.querySelector('#laptop-content')
     mobileCategory.classList.toggle('hidden')

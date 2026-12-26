@@ -1,37 +1,45 @@
 @extends('admin.panel')
 @section('panel')
-@section('title' , 'لیست کاربران')
+@section('title' , 'لیست محصولات')
 
 <div class="lg:py-8 w-95/100 bg-red-500m mx-auto" dir="rtl">
 
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-
         <div>
-
             <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
-                <span>مدیریت کاربران</span>
+                <span>مدیریت محصولات</span>
                 <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="m9 18 6-6-6-6" />
                 </svg>
-                <span class="text-[#142033] font-semibold">لیست کاربران </span>
+                <span class="text-[#142033] font-semibold">لیست محصولات</span>
             </div>
             <h1 class="text-xl font-black text-[#00143A]">
-                لیست کاربران
+                لیست محصولات
             </h1>
-
         </div>
 
-        <a href="{{ url('user/create') }}"
+        <form action="{{ url('product/search') }}" method="get" class="relative my-2 flex justify-between items-center gap-2 px-3">
+            <div class="flex items-center gap-2 bg-[#F5F7FC] rounded-xl px-3 shadow-md shadow-[#FF8000]/40">
+                <svg class="size-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path>
+                </svg>
+                <input type="text" name="search" placeholder="جست‌وجوی محصول..." class="w-full h-11 bg-[#F5F7FC] border border-transparent outline-none rounded-xl text-sm transition">
+            </div>
+            <button type="submit" class="flex justify-center items-center px-4 py-2 bg-[#F5F7FC] text-slate-500 rounded-lg font-bold shadow-md shadow-[#FF8000]/40 active:translate-y-0.5 active:shadow-none active:bg-[#f1f5ff] cursor-pointer transition">جستجو</button>
+        </form>
+
+        <a href="{{ url('product/create') }}"
             class="inline-flex items-center justify-center gap-2 px-5 py-3
                   rounded-xl bg-[#FF8000] hover:bg-[#e87500]
-                  text-white text-sm font-bold transition shadow-lg shadow-orange-500/10">
+                  text-white text-sm font-bold transition shadow-lg shadow-orange-500/15">
 
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 5v14M5 12h14" />
             </svg>
 
-            ایجاد کاربر جدید
+            ایجاد محصول جدید
         </a>
 
     </div>
@@ -48,11 +56,11 @@
             </div>
 
             <div>
-                <p class="text-xs text-slate-500">تعداد کل کاربران</p>
-                <h3  class="font-black text-[#00143A] mt-1 in-fa" id="few_user"></h3>
+                <p class="text-xs text-slate-500">تعداد کل محصولات</p>
+                <h3 class="font-black text-[#00143A] mt-1 in-fa" id="few_product"></h3>
             </div>
         </div>
-   
+
     </div>
 
 
@@ -67,23 +75,27 @@
                 <thead class="bg-[#F8F9FC]">
                     <tr class="text-xs text-slate-500">
 
-                        <th class="px-5 py-4 font-bold">آیدی کاربر</th>
-                        <th class="px-5 py-4 font-bold text-center">نام کاربر</th>
-                        <th class="px-5 py-4 font-bold text-center">ایمیل</th>
+                        <th class="px-5 py-4 font-bold text-center">نام محصول</th>
+                        <th class="px-5 py-4 font-bold text-center">توضیحات محصول</th>
+                        <th class="px-5 py-4 font-bold text-center">قیمت (تومان)</th>
+                        <th class="px-5 py-4 font-bold text-center">درصد تخفیف</th>
+                        <th class="px-5 py-4 font-bold text-center">تعداد</th>
+                        <th class="px-5 py-4 font-bold text-center">دسته‌بندی</th>
+                        <th class="px-5 py-4 font-bold text-center">نمایش در صفحه‌اصلی</th>
                         <th class="px-5 py-4 font-bold text-center">عملیات</th>
 
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-[#E7EBF2]" id="users">
-                    @if($users)
-                    @foreach($users as $user)
+                <tbody class="divide-y divide-[#E7EBF2]" id="products">
+                    @if($products)
+                    @foreach($products as $product)
                     <tr class="hover:bg-[#FAFBFD] transition">
 
                         <td class="px-5 py-4">
-                            <div class="flex items-center gap-3">
+                            <div class="text-center">
                                 <span class="text-sm font-bold text-[#00143A]">
-                                    {{$user -> id}}
+                                    {{ $product -> name }}
                                 </span>
                             </div>
                         </td>
@@ -91,21 +103,66 @@
                         <td class="px-5 py-4">
                             <div class="text-center">
                                 <span class="text-sm font-bold text-[#00143A]">
-                                    {{$user -> name}}
+                                    {{ $product -> description }}
                                 </span>
                             </div>
                         </td>
 
                         <td class="px-5 py-4 text-center">
                             <span class="inline-flex px-3 py-1 rounded-full bg-green-50 text-green-600 text-[11px] font-bold">
-                                {{$user -> email}}
+                                {{ number_format($product -> price) }}
+                            </span>
+                        </td>
+
+                        <td class="px-5 py-4 text-center">
+                            <span class="inline-flex px-3 py-1 rounded-full bg-red-50 text-red-600 text-[11px] font-bold">
+                                @if($product -> discount)
+                                %{{ $product -> discount }}
+                                @else
+                                %0
+                                @endif
+                            </span>
+                        </td>
+                        
+                        <td class="px-5 py-4 text-center">
+                            <span class="inline-flex px-3 py-1 rounded-full bg-gray-200 text-gray-600 text-[11px] font-bold">
+                                {{ $product -> stock }}
+                            </span>
+                        </td>
+
+                        <td class="px-5 py-4 text-center">
+                            <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold">
+                                @php
+                                    $isFound = false;
+                                @endphp
+                                @foreach($categories as $category)
+                                    @if($category->id == $product->category_id)
+                                        {{$category -> name}}
+                                        @php
+                                            $isFound = true;
+                                        @endphp
+                                    @endif
+                                @endforeach
+                                @if(!$isFound)
+                                    بدون دسته‌بندی
+                                @endif
+                            </span>
+                        </td>
+
+                        <td class="px-5 py-4 text-center">
+                            <span class="inline-flex px-3 py-1 rounded-full {{$product->isActive ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600'}} text-[11px] font-bold">
+                                @if($product->isActive)
+                                ✔
+                                @else
+                                ✖
+                                @endif
                             </span>
                         </td>
 
                         <td class="px-5 py-4">
                             <div class="flex items-center justify-center gap-2">
 
-                                <a href="{{url('user/edit/' . $user -> id)}}"
+                                <a href="{{url('product/edit/' . $product -> id)}}"
                                     class="size-9 rounded-lg flex justify-center items-center bg-[#FFF0DF] text-[#FF8000]
                                                     hover:bg-[#FFE4C6] transition"
                                     title="ویرایش">
@@ -116,7 +173,7 @@
                                     </svg>
                                 </a>
 
-                                <a href="{{url('user/delete/' . $user -> id)}}"  class="size-9 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 flex justify-center items-center">
+                                <a href="{{url('product/delete/' . $product -> id)}}" class="size-9 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 flex justify-center items-center">
                                     <svg class="w-4 h-4 mx-auto" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="1.8">
                                         <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" />
@@ -130,7 +187,7 @@
                     @endforeach
                     @else
                     <div class="text-center py-14">
-                        
+
                         <div
                             class="size-16 rounded-2xl bg-[#F5F7FC] text-slate-400 flex items-center justify-center mx-auto mb-4">
                             <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -139,7 +196,7 @@
                                 <path d="m20 20-4-4" />
                             </svg>
                         </div>
-                        <p class="font-bold text-[#00143A] text-sm">کاربری پیدا نشد!</p>
+                        <p class="font-bold text-[#00143A] text-sm">محصولی پیدا نشد!</p>
                     </div>
                     @endif
 
@@ -157,7 +214,7 @@
                     <path d="m20 20-4-4" />
                 </svg>
             </div>
-            <p class="font-bold text-[#00143A] text-sm">دسته‌ای پیدا نشد!</p>
+            <p class="font-bold text-[#00143A] text-sm">محصولی پیدا نشد!</p>
             <p class="text-xs text-slate-400 mt-2">عبارت دیگری را جست‌وجو کنید.</p>
         </div>
 
@@ -165,8 +222,7 @@
 
 </div>
 
-<div class="fixed w-full h-dvh top-0 right-0 bg-black/50 transition-all duration-300 flex justify-center items-center invisible opacity-0 z-99999"
->
+<div class="fixed w-full h-dvh top-0 right-0 bg-black/50 transition-all duration-300 flex justify-center items-center invisible opacity-0 z-99999">
     <div class="w-11/12 lg:w-1/3 p-5 rounded-xl bg-white flex flex-col items-center justify-center gap-4 lg:gap-8">
         <div class="size-16 rounded-full border-4 border-[#FF8000] border-t-4 border-t-white animate-spin"></div>
         <span class="lg:text-lg font-bold text-[#FF8000]">لطفا شکیبا باشید ...</span>
@@ -179,11 +235,10 @@
 
 
 <script>
-    let users =document.getElementById('users')
-    let few_user =document.getElementById('few_user')
-    console.log(users.children.length)
-    few_user.innerText = users.children.length
-
+    let products = document.getElementById('products')
+    let few_product = document.getElementById('few_product')
+    console.log(products.children.length)
+    few_product.innerText = products.children.length
 </script>
 
 @endsection
