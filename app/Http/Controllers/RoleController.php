@@ -33,7 +33,7 @@ class RoleController extends Controller
     }
     public function delete(int $id) {
         $role = Role::find($id);
-        $role->delete($id);
+        $role->delete();
         return redirect('role/list');
     }
     public function search(Request $request) {

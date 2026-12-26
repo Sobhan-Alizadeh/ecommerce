@@ -106,6 +106,7 @@
                         <td class="px-5 py-4">
                             <div class="flex items-center justify-center gap-2">
 
+                                @if($role->id != 0)
                                 <a href="{{url('role/edit/' . $role -> id)}}"
                                     class="size-9 rounded-lg flex justify-center items-center bg-[#FFF0DF] text-[#FF8000]
                                                     hover:bg-[#FFE4C6] transition"
@@ -124,7 +125,7 @@
                                         <path d="M10 11v5M14 11v5" />
                                     </svg>
                                 </a>
-
+                                @endif
                             </div>
                         </td>
                     </tr>

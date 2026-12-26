@@ -17,7 +17,8 @@ class UserController extends Controller
         return view('user.list', ['users' => $users], ['roles' => $roles]);
     }
     public function create() {
-        return view('user.create');
+        $roles = Role::all();
+        return view('user.create', ['roles' => $roles]);
     }
     public function insert(Request $request) {
         User::create($request->all());
@@ -43,7 +44,7 @@ class UserController extends Controller
     }
     public function delete(int $id) {
         $user = User::find($id);
-        $user->delete($id);
+        $user->delete();
         return redirect('user/list');
     }
     public function search(Request $request) {

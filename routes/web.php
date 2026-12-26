@@ -33,7 +33,7 @@ Route::group([
     Route::post('/insert', 'insert');
     Route::get('/edit/{id}', 'edit');
     Route::post('/update', 'update');
-    Route::get('/delete/{id}', ['delete']);
+    Route::get('/delete/{id}', 'delete');
     Route::get('/search', 'search');
 });
 

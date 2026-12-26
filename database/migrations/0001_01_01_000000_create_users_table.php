@@ -18,7 +18,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
-            $table->string('role')->default('guest')->nullable();
+            $table->string('role')->default('مهمان')->nullable();
             $table->timestamps();
         });
 

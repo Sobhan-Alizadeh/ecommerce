@@ -75,9 +75,20 @@
                             سطح دسترسی
                             <!-- <span class="text-red-500">*</span> -->
                         </label>
+                        @php
+                            $selectedName = "مهمان";
+                            foreach($roles as $role) {
+                                if($role->name == $user->role) {
+                                    $selectedName = $role->name;
+                                }
+                            }
+                        @endphp
                         <select name="role" id="role" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                            <option value="{{ $selectedName }}" selected>{{ $selectedName }}</option>
                             @foreach($roles as $role)
-                            <option value="{{ $role->name }}">{{ $role->name }}</option>
+                                @if($role->name != $selectedName)
+                                    <option value="{{ $role->name }}">{{ $role->name }}</option>
+                                @endif
                             @endforeach
                         </select>
                     </div>
