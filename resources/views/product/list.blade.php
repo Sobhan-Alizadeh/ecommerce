@@ -131,7 +131,20 @@
 
                         <td class="px-5 py-4 text-center">
                             <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold">
-                                {{ $product -> category_id }}
+                                @php
+                                    $isFound = false;
+                                @endphp
+                                @foreach($categories as $category)
+                                    @if($category->id == $product->category_id)
+                                        {{$category -> name}}
+                                        @php
+                                            $isFound = true;
+                                        @endphp
+                                    @endif
+                                @endforeach
+                                @if(!$isFound)
+                                    بدون دسته‌بندی
+                                @endif
                             </span>
                         </td>
 

@@ -84,6 +84,30 @@
                         </label>
                         <input type="number" name="stock" id="stock" required dir="ltr" placeholder="تعداد محصول موجود در انبار" value="{{ $product->stock }}" minlength="8" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="category_id" class="text-sm font-semibold text-slate-700">
+                            دسته‌بندی
+                            <!-- <span class="text-red-500">*</span> -->
+                        </label>
+                        @php
+                            $selectedId = 0;
+                            $selectedName = "بدون دسته‌بندی";
+                            foreach($categories as $category) {
+                                if($category->id == $product->category_id) {
+                                    $selectedId = $category->id;
+                                    $selectedName = $category->name;
+                                }
+                            }
+                        @endphp
+                        <select name="category_id" id="category_id" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                            <option value="{{ $selectedId }}" selected>{{ $selectedName }}</option>
+                            @foreach($categories as $category)
+                                @if($category->id != $selectedId && $category->id != $product->category_id)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endif
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
             </div>
             <div class="px-5 md:px-8 py-5 bg-slate-50/80 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">

@@ -14,7 +14,8 @@ class ProductController extends Controller
 
     public function index() {
         $products = Product::all();
-        return view('product.list', ['products' => $products]);
+        $categories = Category::all();
+        return view('product.list', ['products' => $products], ['categories' => $categories]);
     }
     public function create() {
         $categories = Category::all();
@@ -26,7 +27,8 @@ class ProductController extends Controller
     }
     public function edit(int $id) {
         $product = Product::find($id);
-        return view('product.edit', ['product' => $product]);
+        $categories = Category::all();
+        return view('product.edit', ['product' => $product], ['categories' => $categories]);
     }
     public function update(Request $request) {
         $product = Product::find($request->id);
@@ -42,8 +44,11 @@ class ProductController extends Controller
         $products = Product::where('name', 'like', "%{$request->search}%")
         ->orWhere('description', 'like', "%{$request->search}%")
         ->orWhere('price', 'like', "%{$request->search}%")
-        ->orWhere('stock', 'like', "%{$request->search}%")->get();
+        ->orWhere('discount', 'like', "%{$request->search}%")
+        ->orWhere('stock', 'like', "%{$request->search}%")
+        ->orWhere('category_id', 'like', "%{$request->search}%")->get();
 
-        return view('product.list', ["products" => $products]);
+        $categories = Category::all();
+        return view('product.list', ["products" => $products], ['categories' => $categories]);
     }
 }
