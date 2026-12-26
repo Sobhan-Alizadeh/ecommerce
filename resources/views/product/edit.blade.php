@@ -71,6 +71,13 @@
                         <input type="number" name="price" id="price" required dir="ltr" placeholder="به تومان و فقط ارقام" value="{{ $product->price }}" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
                     <div class="flex flex-col gap-2">
+                        <label for="discount" class="text-sm font-semibold text-slate-700">
+                            تخفیف (درصد)
+                            <!-- <span class="text-red-500">*</span> -->
+                        </label>
+                        <input type="number" name="discount" id="discount" dir="ltr" placeholder="فقط رقم وارد شود (برای مثال 30)" value="{{ $product->discount }}" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                    </div>
+                    <div class="flex flex-col gap-2">
                         <label for="stock" class="text-sm font-semibold text-slate-700">
                             تعداد موجود
                             <span class="text-red-500">*</span>

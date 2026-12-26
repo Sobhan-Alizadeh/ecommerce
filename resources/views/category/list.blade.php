@@ -77,6 +77,7 @@
 
                         <th class="px-5 py-4 font-bold">آیدی دسته‌بندی</th>
                         <th class="px-5 py-4 font-bold text-center">نام دسته‌بندی</th>
+                        <th class="px-5 py-4 font-bold text-center">دسته‌بندی والد</th>
                         <th class="px-5 py-4 font-bold text-center">عملیات</th>
 
                     </tr>
@@ -104,8 +105,30 @@
                         </td>
 
                         <td class="px-5 py-4">
+                            <div class="text-center">
+                                <span class="inline-flex px-3 py-1 rounded-full bg-gray-200 text-gray-600 text-[11px] font-bold">
+                                    @php
+                                        $isFound = false;
+                                    @endphp
+                                    @foreach($categories as $parentCategory)
+                                        @if($parentCategory->id == $category->parent_id)
+                                            {{$parentCategory -> name}}
+                                            @php
+                                                $isFound = true;
+                                            @endphp
+                                        @endif
+                                    @endforeach
+                                    @if(!$isFound)
+                                        بدون دسته‌بندی
+                                    @endif
+                                </span>
+                            </div>
+                        </td>
+
+                        <td class="px-5 py-4">
                             <div class="flex items-center justify-center gap-2">
 
+                                @if($category->id != 0)
                                 <a href="{{url('category/edit/' . $category -> id)}}"
                                     class="size-9 rounded-lg flex justify-center items-center bg-[#FFF0DF] text-[#FF8000]
                                                     hover:bg-[#FFE4C6] transition"
@@ -124,6 +147,7 @@
                                         <path d="M10 11v5M14 11v5" />
                                     </svg>
                                 </a>
+                                @endif
 
                             </div>
                         </td>
@@ -182,7 +206,7 @@
     let categories = document.getElementById('categories')
     let few_category = document.getElementById('few_category')
     console.log(categories.children.length)
-    few_category.innerText = categories.children.length
+    few_category.innerText = categories.children.length - 1
 </script>
 
 @endsection

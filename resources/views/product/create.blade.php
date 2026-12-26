@@ -57,7 +57,7 @@
                             توضیحات محصول
                             <!-- <span class="text-red-500">*</span> -->
                         </label>
-                        <input type="text" name="description" id="description" placeholder="مدل، رنگ، کشور ساخت و ..." class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                        <input type="text" name="description" id="description" placeholder="مدل، رنگ، کشور ساخت و ..." class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
                     <div class="flex flex-col gap-2">
                         <label for="price" class="text-sm font-semibold text-slate-700">
@@ -67,11 +67,29 @@
                         <input type="number" name="price" id="price" required dir="ltr" placeholder="به تومان و فقط ارقام" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
                     <div class="flex flex-col gap-2">
+                        <label for="discount" class="text-sm font-semibold text-slate-700">
+                            تخفیف (درصد)
+                            <!-- <span class="text-red-500">*</span> -->
+                        </label>
+                        <input type="number" name="discount" id="discount" dir="ltr" placeholder="فقط رقم وارد شود (برای مثال 30)" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                    </div>
+                    <div class="flex flex-col gap-2">
                         <label for="stock" class="text-sm font-semibold text-slate-700">
                             تعداد موجود
                             <span class="text-red-500">*</span>
                         </label>
-                        <input type="number" name="stock" id="stock" required dir="ltr" placeholder="تعداد محصول موجود در انبار" minlength="8" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                        <input type="number" name="stock" id="stock" required dir="ltr" placeholder="تعداد محصول موجود در انبار" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="category_id" class="text-sm font-semibold text-slate-700">
+                            دسته‌بندی محصول
+                            <!-- <span class="text-red-500">*</span> -->
+                        </label>
+                        <select name="category_id" id="category_id" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
             </div>

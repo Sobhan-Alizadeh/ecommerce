@@ -13,15 +13,23 @@ class CategoryController extends Controller
         return view('category.list', ['categories' => $categories]);
     }
     public function create() {
-        return view('category.create');
+        $categories = Category::all();
+        return view('category.create', ['categories' => $categories]);
     }
     public function insert(Request $request) {
+        $categories = Category::all();
+        foreach ($categories as $category) {
+            if($request->name == $category->name) {
+                return redirect()->back()->with('message_exist_category', "دسته‌بندی وارد شده تکراری است");
+            }
+        }
         Category::create($request->all());
         return redirect('category/list');
     }
     public function edit(int $id) {
         $category = Category::find($id);
-        return view('category.edit', ['category' => $category]);
+        $categories = Category::all();
+        return view('category.edit', ['category' => $category], ['categories' => $categories]);
     }
     public function update(Request $request) {
         $category = Category::find($request->id);
@@ -30,7 +38,7 @@ class CategoryController extends Controller
     }
     public function delete(int $id) {
         $category = Category::find($id);
-        $category->delete($id);
+        $category->delete();
         return redirect('category/list');
     }
     public function search(Request $request) {

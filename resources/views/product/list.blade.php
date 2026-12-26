@@ -78,7 +78,9 @@
                         <th class="px-5 py-4 font-bold text-center">نام محصول</th>
                         <th class="px-5 py-4 font-bold text-center">توضیحات محصول</th>
                         <th class="px-5 py-4 font-bold text-center">قیمت (تومان)</th>
+                        <th class="px-5 py-4 font-bold text-center">درصد تخفیف</th>
                         <th class="px-5 py-4 font-bold text-center">تعداد</th>
+                        <th class="px-5 py-4 font-bold text-center">دسته‌بندی</th>
                         <th class="px-5 py-4 font-bold text-center">عملیات</th>
 
                     </tr>
@@ -92,7 +94,7 @@
                         <td class="px-5 py-4">
                             <div class="flex items-center gap-3">
                                 <span class="text-sm font-bold text-[#00143A]">
-                                    {{$product -> name}}
+                                    {{ $product -> name }}
                                 </span>
                             </div>
                         </td>
@@ -100,7 +102,7 @@
                         <td class="px-5 py-4">
                             <div class="text-center">
                                 <span class="text-sm font-bold text-[#00143A]">
-                                    {{$product -> description}}
+                                    {{ $product -> description }}
                                 </span>
                             </div>
                         </td>
@@ -110,10 +112,26 @@
                                 {{ number_format($product -> price) }}
                             </span>
                         </td>
+
+                        <td class="px-5 py-4 text-center">
+                            <span class="inline-flex px-3 py-1 rounded-full bg-red-50 text-red-600 text-[11px] font-bold">
+                                @if($product -> discount)
+                                %{{ $product -> discount }}
+                                @else
+                                %0
+                                @endif
+                            </span>
+                        </td>
                         
                         <td class="px-5 py-4 text-center">
                             <span class="inline-flex px-3 py-1 rounded-full bg-gray-200 text-gray-600 text-[11px] font-bold">
-                                {{$product -> stock}}
+                                {{ $product -> stock }}
+                            </span>
+                        </td>
+
+                        <td class="px-5 py-4 text-center">
+                            <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold">
+                                {{ $product -> category_id }}
                             </span>
                         </td>
 

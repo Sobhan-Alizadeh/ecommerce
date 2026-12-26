@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -16,7 +17,8 @@ class ProductController extends Controller
         return view('product.list', ['products' => $products]);
     }
     public function create() {
-        return view('product.create');
+        $categories = Category::all();
+        return view('product.create', ['categories' => $categories]);
     }
     public function insert(Request $request) {
         Product::create($request->all());
