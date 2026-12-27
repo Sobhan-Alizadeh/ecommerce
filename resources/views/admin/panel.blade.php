@@ -110,6 +110,11 @@
                             class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
                             لیست سطوح دسترسی کاربران
                         </a>
+
+                        <a href="{{ url('role/create') }}"
+                            class="block px-4 py-2.5 rounded-lg text-xs transition-all bg-[#FB9413]/10 text-slate-400 hover:text-white hover:bg-white/5">
+                            ایجاد سطح دسترسی جدید
+                        </a>
                     </div>
                 </details>
 
