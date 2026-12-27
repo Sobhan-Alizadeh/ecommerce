@@ -113,7 +113,11 @@
 
                         <td class="px-5 py-4 text-center">
                             <span class="inline-flex px-3 py-1 rounded-full bg-gray-200 text-gray-600 text-[11px] font-bold">
-                                {{$user -> role}}
+                                @foreach($roles as $role)
+                                    @if($user->role == $role->id)
+                                        {{$role -> name}}
+                                    @endif
+                                @endforeach
                             </span>
                         </td>
 
