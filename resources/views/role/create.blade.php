@@ -2,8 +2,8 @@
 @section('panel')
 @section('title' , 'ایجاد نقش و سطح دسترسی')
 
-<div class="px-8 py-2 bg-red-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 exist_role" >{{session ('message_exist_role')}}</div>
-<div class="px-8 py-2 bg-green-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 insert_role" >{{session ('message_insert_role')}}</div>
+<div class="px-8 py-2 bg-red-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 exist_role">{{session ('message_exist_role')}}</div>
+<div class="px-8 py-2 bg-green-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 insert_role">{{session ('message_insert_role')}}</div>
 
 <div class="w-full min-h-screen bg-slate-50 p-4 md:p-8" dir="rtl">
     <div class="max-w-5xl mx-auto">
@@ -73,36 +73,27 @@
 </div>
 
 <script>
-     let exist_role = document.querySelector('.exist_role')
-      @if (session ('message_exist_role'))
-      setTimeout(() => {
-          exist_role.classList.remove('-translate-y-20')
-          
-          move_img('sign_up')
+    let exist_role = document.querySelector('.exist_role')
+    if (session('message_exist_role')) {
+        setTimeout(() => {
+            exist_role.classList.remove('-translate-y-20')
+            move_img('sign_up')
         }, 300);
         setTimeout(() => {
-          exist_role.classList.add('-translate-y-20')
-          
-        
-      }, 3000);
-      
-      
-      @endif 
-     let insert_role = document.querySelector('.insert_role')
-      @if (session ('message_insert_role'))
-      setTimeout(() => {
-          insert_role.classList.remove('-translate-y-20')
-          
-          move_img('sign_up')
+            exist_role.classList.add('-translate-y-20')
+        }, 3000);
+    }
+
+    let insert_role = document.querySelector('.insert_role')
+    if (session('message_insert_role')) {
+        setTimeout(() => {
+            insert_role.classList.remove('-translate-y-20')
+            move_img('sign_up')
         }, 300);
         setTimeout(() => {
-          insert_role.classList.add('-translate-y-20')
-          
-        
-      }, 3000);
-      
-      
-      @endif 
+            insert_role.classList.add('-translate-y-20')
+        }, 3000);
+    }
 </script>
 
 

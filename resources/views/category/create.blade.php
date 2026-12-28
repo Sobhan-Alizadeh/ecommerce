@@ -2,8 +2,8 @@
 @section('panel')
 @section('title' , 'ایجاد دسته‌بندی')
 
-<div class="px-8 py-2 bg-red-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 exist_category" >{{session ('message_exist_category')}}</div>
-<div class="px-8 py-2 bg-green-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 insert_category" >{{session ('message_insert_category')}}</div>
+<div class="px-8 py-2 bg-red-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 exist_category">{{session ('message_exist_category')}}</div>
+<div class="px-8 py-2 bg-green-500 fixed top-10 left-1/2 -translate-x-1/2  z-20  justify-center items-center transition_speed  -translate-y-20 insert_category">{{session ('message_insert_category')}}</div>
 
 <div class="w-full min-h-screen bg-slate-50 p-4 md:p-8" dir="rtl">
     <div class="max-w-5xl mx-auto">
@@ -59,7 +59,7 @@
                         </label>
                         <select name="parent_id" id="parent_id" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                             @foreach($categories as $category)
-                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -84,38 +84,28 @@
 </div>
 
 <script>
-     let exist_category = document.querySelector('.exist_category')
-      @if (session ('message_exist_category'))
-      console.log('kkkk')
-      setTimeout(() => {
-          exist_category.classList.remove('-translate-y-20')
-          
-          move_img('sign_up')
+    let exist_category = document.querySelector('.exist_category')
+    if (session('message_exist_category')) {
+        setTimeout(() => {
+            exist_category.classList.remove('-translate-y-20')
+            move_img('sign_up')
         }, 300);
         setTimeout(() => {
-          exist_category.classList.add('-translate-y-20')
-          
-        
-      }, 3000);
-      
-      
-      @endif 
-     let insert_category = document.querySelector('.insert_category')
-      @if (session ('message_insert_category'))
-      console.log('kkkk')
-      setTimeout(() => {
-          insert_category.classList.remove('-translate-y-20')
-          
-          move_img('sign_up')
+            exist_category.classList.add('-translate-y-20')
+        }, 3000);
+    }
+
+    let insert_category = document.querySelector('.insert_category')
+    if (session('message_insert_category')) {
+        console.log('kkkk')
+        setTimeout(() => {
+            insert_category.classList.remove('-translate-y-20')
+            move_img('sign_up')
         }, 300);
         setTimeout(() => {
-          insert_category.classList.add('-translate-y-20')
-          
-        
-      }, 3000);
-      
-      
-      @endif 
+            insert_category.classList.add('-translate-y-20')
+        }, 3000);
+    }
 </script>
 
 

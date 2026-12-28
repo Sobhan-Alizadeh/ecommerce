@@ -68,7 +68,7 @@
                             رمز عبور جدید
                             <!-- <span class="text-red-500">*</span> -->
                         </label>
-                        <input type="password" name="password" id="password" minlength="8" dir="ltr"placeholder="حداقل 8 رقم" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
+                        <input type="password" name="password" id="password" minlength="8" dir="ltr" placeholder="حداقل 8 رقم" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
                     <div class="flex flex-col gap-2">
                         <label for="role" class="text-sm font-semibold text-slate-700">
@@ -76,21 +76,21 @@
                             <!-- <span class="text-red-500">*</span> -->
                         </label>
                         @php
-                            $selectedId = 0;
-                            $selectedName = "کاربر عادی";
-                            foreach($roles as $role) {
-                                if($role->id == $user->role) {
-                                    $selectedId = $role->id;
-                                    $selectedName = $role->name;
-                                }
-                            }
+                        $selectedId = 0;
+                        $selectedName = "کاربر عادی";
+                        foreach($roles as $role) {
+                        if($role->id == $user->role) {
+                        $selectedId = $role->id;
+                        $selectedName = $role->name;
+                        }
+                        }
                         @endphp
                         <select name="role" id="role" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                             <option value="{{ $selectedId }}" selected>{{ $selectedName }}</option>
                             @foreach($roles as $role)
-                                @if($role->id != $selectedId)
-                                    <option value="{{ $role->id }}">{{ $role->name }}</option>
-                                @endif
+                            @if($role->id != $selectedId)
+                            <option value="{{ $role->id }}">{{ $role->name }}</option>
+                            @endif
                             @endforeach
                         </select>
                     </div>
@@ -119,13 +119,10 @@
     if (session('message_exist_user')) {
         setTimeout(() => {
             exist_user.classList.remove('-translate-y-20')
-
             move_img('sign_up')
         }, 300);
         setTimeout(() => {
             exist_user.classList.add('-translate-y-20')
-
-
         }, 3000);
     }
 
@@ -133,17 +130,12 @@
     if (session('message_insert_user')) {
         setTimeout(() => {
             insert_user.classList.remove('-translate-y-20')
-
             move_img('sign_up')
         }, 300);
         setTimeout(() => {
             insert_user.classList.add('-translate-y-20')
-
-
         }, 3000);
     }
-
-
 </script>
 
 
