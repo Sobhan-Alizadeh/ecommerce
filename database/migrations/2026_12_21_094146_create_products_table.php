@@ -15,15 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->text('description')->nullable();
-<<<<<<< Updated upstream
-            $table->unsignedBigInteger('price', true);
-            $table->unsignedInteger('discount')->nullable();
-            $table->unsignedBigInteger('final_price', true);
-=======
             $table->unsignedBigInteger('price');
             $table->unsignedInteger('discount')->nullable();
             $table->unsignedBigInteger('final_price');
->>>>>>> Stashed changes
             $table->integer('stock');
             $table->integer('category_id')->nullable();
             $table->boolean('isActive');
