@@ -135,7 +135,8 @@
                                     </svg>
                                 </a>
 
-                                <a href="{{url('user/delete/' . $user -> id)}}" class="size-9 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 flex justify-center items-center">
+                                <a href="{{url('user/delete/' . $user -> id)}}" class="size-9 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 flex justify-center items-center"
+                                onclick="return confirm('آیا از حذف این کاربر مطمئن هستید؟')">
                                     <svg class="w-4 h-4 mx-auto" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="1.8">
                                         <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" />
