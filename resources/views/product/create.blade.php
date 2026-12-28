@@ -91,12 +91,12 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" name="isActive" id="isActive" value="1" class="size-6 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left cursor-pointer outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                         <label for="isActive" class="text-sm font-semibold text-slate-700">
-                            نمایش در صفحه‌اصلی
+                            نمایش در صفحه‌ اول
                             <!-- <span class="text-red-500">*</span> -->
                         </label>
-                        <input type="checkbox" name="isActive" id="isActive" value="1" class="size-6 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left cursor-pointer outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
                 </div>
             </div>
