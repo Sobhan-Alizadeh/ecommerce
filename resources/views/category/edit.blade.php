@@ -31,7 +31,7 @@
                 </svg>
             </a>
         </div>
-        <form action="{{ url('category/update') }}" method="POST" class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+        <form action="{{ url('category/update') }}" method="POST" enctype="multipart/form-data" class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
             @csrf
             <input type="hidden" name="id" autocomplete="off" value="{{ $category->id }}">
             <div class="px-5 md:px-8 py-5 border-b border-slate-100 flex items-center gap-3">
@@ -80,6 +80,26 @@
                             @endforeach
                         </select>
                     </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="image" class="text-sm font-semibold text-slate-700">
+                            عکس اصلی دسته‌بندی
+                            <!-- <span class="text-red-500">*</span> -->
+                        </label>
+                        <div class="flex flex-col justify-center items-center gap-1 w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 overflow-hidden">
+                            <input type="file" name="image" id="image" class="hidden">
+                            <label for="image" class="flex items-center gap-1 font-medium cursor-pointer hover:underline hover:text-blue-500">
+                                <span>انتخاب فایل</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="size-5.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" />
+                                </svg>
+                            </label>
+                            @if($category->image)
+                            <span id="image_name" class="w-full text-center text-slate-400">{{ $category->image }}</span>
+                            @else
+                            <span id="image_name" class="w-full text-center text-slate-400">هیچ فایلی انتخاب نشده</span>
+                            @endif
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="px-5 md:px-8 py-5 bg-slate-50/80 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
@@ -102,7 +122,7 @@
 
 <script>
     let exist_category = document.querySelector('.exist_category')
-    if (session('message_exist_category')) {
+    @if (session('message_exist_category'))
         console.log('kkkk')
         setTimeout(() => {
             exist_category.classList.remove('-translate-y-20')
@@ -111,19 +131,16 @@
         setTimeout(() => {
             exist_category.classList.add('-translate-y-20')
         }, 3000);
-    }
+    @endif
 
-    let insert_category = document.querySelector('.insert_category')
-    if (session('message_insert_category')) {
-        console.log('kkkk')
-        setTimeout(() => {
-            insert_category.classList.remove('-translate-y-20')
-            move_img('sign_up')
-        }, 300);
-        setTimeout(() => {
-            insert_category.classList.add('-translate-y-20')
-        }, 3000);
-    }
+    //--------file selected name change--------
+    document.querySelector('#image').addEventListener('change', function() {
+        if (this.files[0]) {
+            document.querySelector('#image_name').textContent = this.files[0].name
+        } else {
+            document.querySelector('#image_name').textContent = 'هیچ فایلی انتخاب نشده'
+        }
+    })
 </script>
 
 

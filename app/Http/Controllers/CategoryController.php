@@ -23,7 +23,16 @@ class CategoryController extends Controller
                 return redirect()->back()->with('message_exist_category', "دسته‌بندی وارد شده تکراری است");
             }
         }
-        Category::create($request->all());
+        $data = $request->all();
+        $originalMainImageFileName = $data['image']->getClientOriginalName();
+        $mainImageFileName = time() . $originalMainImageFileName;
+        $mainImagePath = $request->file('image')->storeAs(
+            'images/category',
+            $mainImageFileName,
+            'public'
+        );
+        $data['image'] = $mainImagePath;
+        Category::create($data);
         return redirect('category/list');
     }
     public function edit(int $id) {
@@ -32,8 +41,17 @@ class CategoryController extends Controller
         return view('category.edit', ['category' => $category], ['categories' => $categories]);
     }
     public function update(Request $request) {
+        $data = $request->all();
+        $originalMainImageFileName = $data['image']->getClientOriginalName();
+        $mainImageFileName = time() . $originalMainImageFileName;
+        $mainImagePath = $request->file('image')->storeAs(
+            'images/category',
+            $mainImageFileName,
+            'public'
+        );
+        $data['image'] = $mainImagePath;
         $category = Category::find($request->id);
-        $category->update($request->all());
+        $category->update($data);
         return redirect('category/list');
     }
     public function delete(int $id) {

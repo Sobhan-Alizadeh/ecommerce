@@ -116,7 +116,7 @@
 
 <script>
     let exist_user = document.querySelector('.exist_user')
-    if (session('message_exist_user')) {
+    @if (session('message_exist_user'))
         setTimeout(() => {
             exist_user.classList.remove('-translate-y-20')
             move_img('sign_up')
@@ -124,18 +124,7 @@
         setTimeout(() => {
             exist_user.classList.add('-translate-y-20')
         }, 3000);
-    }
-
-    let insert_user = document.querySelector('.insert_user')
-    if (session('message_insert_user')) {
-        setTimeout(() => {
-            insert_user.classList.remove('-translate-y-20')
-            move_img('sign_up')
-        }, 300);
-        setTimeout(() => {
-            insert_user.classList.add('-translate-y-20')
-        }, 3000);
-    }
+    @endif
 </script>
 
 

@@ -74,7 +74,7 @@
 
 <script>
     let exist_role = document.querySelector('.exist_role')
-    if (session('message_exist_role')) {
+    @if (session('message_exist_role'))
         setTimeout(() => {
             exist_role.classList.remove('-translate-y-20')
             move_img('sign_up')
@@ -82,18 +82,7 @@
         setTimeout(() => {
             exist_role.classList.add('-translate-y-20')
         }, 3000);
-    }
-
-    let insert_role = document.querySelector('.insert_role')
-    if (session('message_insert_role')) {
-        setTimeout(() => {
-            insert_role.classList.remove('-translate-y-20')
-            move_img('sign_up')
-        }, 300);
-        setTimeout(() => {
-            insert_role.classList.add('-translate-y-20')
-        }, 3000);
-    }
+    @endif
 </script>
 
 
