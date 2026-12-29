@@ -35,10 +35,10 @@ class ProductController extends Controller
         } else {
             $data['final_price'] = $data['price'];
         }
-        $originalMainImageFileName = request()->main_image->getClientOriginalName();
+        $originalMainImageFileName = $data['main_image']->getClientOriginalName();
         $mainImageFileName = time() . $originalMainImageFileName;
         $mainImagePath = $request->file('main_image')->storeAs(
-            'images',
+            'images/product',
             $mainImageFileName,
             'public'
         );

@@ -89,7 +89,7 @@
     }
     
     let insert_role = document.querySelector('.insert_role')
-    if (session('message_insert_role')) {
+    @if (session('message_insert_role'))
         setTimeout(() => {
             insert_role.classList.remove('-translate-y-20')
             move_img('sign_up')
@@ -97,7 +97,7 @@
         setTimeout(() => {
             insert_role.classList.add('-translate-y-20')
         }, 3000);
-    }
+    @endif
 </script>
 
 

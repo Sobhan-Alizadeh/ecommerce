@@ -13,6 +13,7 @@ class Product extends Model
         'discount',
         'final_price',
         'main_image',
+        'image_gallery',
         'stock',
         'category_id',
         'isActive'
