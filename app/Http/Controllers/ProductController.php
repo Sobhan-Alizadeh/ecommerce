@@ -35,7 +35,7 @@ class ProductController extends Controller
         } else {
             $data['final_price'] = $data['price'];
         }
-        if ($data['image']) {
+        if ($data['main_image']) {
             $originalMainImageFileName = $data['main_image']->getClientOriginalName();
             $mainImageFileName = time() . $originalMainImageFileName;
             $mainImagePath = $request->file('main_image')->storeAs(
@@ -65,7 +65,7 @@ class ProductController extends Controller
         } else {
             $data['final_price'] = $data['price'];
         }
-        if (isset($data['image'])) {
+        if (isset($data['main_image'])) {
             $originalMainImageFileName = $data['main_image']->getClientOriginalName();
             $mainImageFileName = time() . $originalMainImageFileName;
             $mainImagePath = $request->file('main_image')->storeAs(
