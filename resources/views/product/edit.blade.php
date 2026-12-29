@@ -31,7 +31,7 @@
                 </svg>
             </a>
         </div>
-        <form action="{{ url('product/update') }}" method="POST" class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+        <form action="{{ url('product/update') }}" method="POST" enctype="multipart/form-data" class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
             @csrf
             <input type="hidden" name="id" autocomplete="off" value="{{ $product->id }}">
             <div class="px-5 md:px-8 py-5 border-b border-slate-100 flex items-center gap-3">
@@ -107,6 +107,13 @@
                             @endif
                             @endforeach
                         </select>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="main_image" class="text-sm font-semibold text-slate-700">
+                            عکس اصلی محصول
+                            <!-- <span class="text-red-500">*</span> -->
+                        </label>
+                        <input type="file" name="main_image" id="main_image" class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     </div>
                     <div class="flex items-center gap-2">
                         <input type="checkbox" @checked($product->isActive) name="isActive" id="isActive" value="1" class="size-6 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left cursor-pointer outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">

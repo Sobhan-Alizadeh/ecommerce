@@ -80,6 +80,7 @@
                         <th class="px-5 py-4 font-bold text-center">قیمت اولیه (تومان)</th>
                         <th class="px-5 py-4 font-bold text-center">درصد تخفیف</th>
                         <th class="px-5 py-4 font-bold text-center">قیمت نهایی (تومان)</th>
+                        <th class="px-5 py-4 font-bold text-center">تصویر محصول</th>
                         <th class="px-5 py-4 font-bold text-center">تعداد</th>
                         <th class="px-5 py-4 font-bold text-center">دسته‌بندی</th>
                         <th class="px-5 py-4 font-bold text-center">نمایش در صفحه‌اصلی</th>
@@ -129,6 +130,12 @@
                             <span class="inline-flex px-3 py-1 rounded-full bg-green-50 text-green-600 text-[11px] font-bold">
                                 {{ number_format($product -> final_price) }}
                             </span>
+                        </td>
+
+                        <td class="px-5 py-4 text-center">
+                            <a href="#" class="inline-flex p-2 aspect-[1/1] bg-gray-200 text-gray-600 text-[11px] font-bold rounded-2xl [corner-shape:squircle] size-20">
+                                <img src="{{ asset('storage/' . $product->main_image) }}" alt="product_main_image" class="rounded-lg [corner-shape:squircle] object-contain">
+                            </a>
                         </td>
                         
                         <td class="px-5 py-4 text-center">
