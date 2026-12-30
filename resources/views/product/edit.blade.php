@@ -114,7 +114,7 @@
                             <!-- <span class="text-red-500">*</span> -->
                         </label>
                         <div class="flex flex-col justify-center items-center gap-1 w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 overflow-hidden">
-                            <input type="file" name="main_image" id="main_image" class="hidden">
+                            <input type="file" name="main_image" id="main_image" accept="image/png, image/jpeg, image/webp" class="hidden">
                             <label for="main_image" class="flex items-center gap-1 font-medium cursor-pointer hover:underline hover:text-blue-500">
                                 <span>انتخاب فایل</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="size-5.5">
@@ -128,11 +128,27 @@
                             @endif
                         </div>
                     </div>
-                    <div class="flex justify-center items-center gap-2">
-                        <input type="checkbox" @checked($product->isActive) name="isActive" id="isActive" value="1" class="size-6 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left cursor-pointer outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
-                        <label for="isActive" class="text-sm font-semibold text-slate-700">
-                            نمایش در صفحه اصلی
+                    <div class="flex flex-col gap-2">
+                        <label for="image_gallery" class="text-sm font-semibold text-slate-700">
+                            گالری تصاویر محصول
                             <!-- <span class="text-red-500">*</span> -->
+                        </label>
+                        <div class="flex flex-col justify-center items-center gap-1 w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 overflow-hidden">
+                            <input type="file" name="image_gallery[]" id="image_gallery" multiple accept="image/png, image/jpeg, image/webp" class="hidden">
+                            <label for="image_gallery" class="flex items-center gap-1 font-medium cursor-pointer hover:underline hover:text-blue-500">
+                                <span>انتخاب فایل ها</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="size-5.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" />
+                                </svg>
+                            </label>
+                            <span id="image_gallery_name" class="w-full text-center text-slate-400">هیچ فایلی انتخاب نشده</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center gap-2">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="checkbox" @checked($product->isActive) name="isActive" value="1" class="sr-only peer">
+                            <div dir="ltr" class="relative w-9 h-5 bg-slate-300 ring-1 ring-slate-400/50 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-500/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                            <span class="select-none ms-3 text- font-medium text-heading">نمایش در صفحه اصلی</span>
                         </label>
                     </div>
                 </div>
@@ -167,11 +183,21 @@
         }, 3000);
     @endif
 
+    //--------file selected name change--------
     document.querySelector('#main_image').addEventListener('change', function() {
-        if (this.files[0]) {
+        if(this.files[0]) {
             document.querySelector('#main_image_name').textContent = this.files[0].name
         } else {
             document.querySelector('#main_image_name').textContent = 'هیچ فایلی انتخاب نشده'
+        }
+    })
+    document.querySelector('#image_gallery').addEventListener('change', function() {
+        if(this.files.length == 1) {
+            document.querySelector('#image_gallery_name').textContent = this.files[0].name
+        } else if(this.files.length > 1) {
+            document.querySelector('#image_gallery_name').textContent = 'چند فایل باهم انتخاب شده‌اند'
+        } else {
+            document.querySelector('#image_gallery_name').textContent = 'هیچ فایلی انتخاب نشده'
         }
     })
 </script>
