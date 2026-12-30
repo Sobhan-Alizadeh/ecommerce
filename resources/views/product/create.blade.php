@@ -97,7 +97,7 @@
                             <!-- <span class="text-red-500">*</span> -->
                         </label>
                         <div class="flex flex-col justify-center items-center gap-1 w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 overflow-hidden">
-                            <input type="file" name="main_image" id="main_image" accept="image/png, image/jpeg, image/webp" class="hidden">
+                            <input type="file" name="main_image" id="main_image" accept="image/*" class="hidden">
                             <label for="main_image" class="flex items-center gap-1 font-medium cursor-pointer hover:underline hover:text-blue-500">
                                 <span>انتخاب فایل</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="size-5.5">
@@ -113,7 +113,7 @@
                             <!-- <span class="text-red-500">*</span> -->
                         </label>
                         <div class="flex flex-col justify-center items-center gap-1 w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 placeholder:text-right text-left outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 overflow-hidden">
-                            <input type="file" name="image_gallery[]" id="image_gallery" multiple accept="image/png, image/jpeg, image/webp" class="hidden">
+                            <input type="file" name="image_gallery[]" id="image_gallery" multiple accept="image/*" class="hidden">
                             <label for="image_gallery" class="flex items-center gap-1 font-medium cursor-pointer hover:underline hover:text-blue-500">
                                 <span>انتخاب فایل ها</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="size-5.5">
