@@ -16,6 +16,9 @@ class ProductController extends Controller
     public function index()
     {
         $products = Product::all();
+        foreach($products as $product) {
+            $product -> image_gallery = json_decode($product->image_gallery);
+        }
         $categories = Category::all();
         return view('product.list', ['products' => $products], ['categories' => $categories]);
     }
@@ -30,12 +33,12 @@ class ProductController extends Controller
     {
         $data = $request->all();
         $data['isActive'] = $request->has('isActive');
-        if (isset($data['discount'])) {
+        if ($data['discount']) {
             $data['final_price'] = $data['price'] - ($data['price'] * floatval($data['discount'] / 100));
         } else {
             $data['final_price'] = $data['price'];
         }
-        if ($data['main_image']) {
+        if (isset($data['main_image'])) {
             $originalMainImageFileName = $data['main_image']->getClientOriginalName();
             $mainImageFileName = time() . $originalMainImageFileName;
             $mainImagePath = $request->file('main_image')->storeAs(
@@ -44,6 +47,13 @@ class ProductController extends Controller
                 'public'
             );
             $data['main_image'] = $mainImagePath;
+        }
+        if ($request->file('image_gallery')) {
+            $imageGalleryPath = [];
+            foreach ($request->file('image_gallery') as $image) {
+                $imageGalleryPath[] = $image->store('images/product', 'public');
+            }
+            $data['image_gallery'] = json_encode($imageGalleryPath);
         }
         Product::create($data);
         return redirect('product/list');
@@ -74,6 +84,13 @@ class ProductController extends Controller
                 'public'
             );
             $data['main_image'] = $mainImagePath;
+        }
+        if ($request->file('image_gallery')) {
+            $imageGalleryPath = [];
+            foreach ($request->file('image_gallery') as $image) {
+                $imageGalleryPath[] = $image->store('images/product', 'public');
+            }
+            $data['image_gallery'] = json_encode($imageGalleryPath);
         }
         $product = Product::find($request->id);
         $product->update($data);
