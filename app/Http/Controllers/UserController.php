@@ -36,7 +36,7 @@ class UserController extends Controller
         $roles = Role::all();
         return view('user.edit', ['user' => $user], ['roles' => $roles]);
     }
-    
+
     public function update(Request $request)
     {
         $user = User::find($request->id);
@@ -93,7 +93,6 @@ class UserController extends Controller
         $user = User::where('email', $request->email)->first();
         if ($user && Hash::check($request->password, $user->password)) {
             Auth::login($user);
-            // dd(session()->get('url.intended'));
             return redirect()->intended('/');
         } elseif ($user && !(Hash::check($request->password, $user->password))) {
             return redirect()->back()->with('password-failed', "رمز عبور وارد شده صحیح نمی‌باشد");
@@ -106,5 +105,17 @@ class UserController extends Controller
     {
         Auth::logout();
         return redirect()->back();
+    }
+
+    //--------profile--------
+    public function showProfile()
+    {
+        if (Auth::check()) {
+            $user = Auth::user();
+            $roles = Role::all();
+            return view('user.profile', ["user" => $user], ["roles" => $roles]);
+        } else {
+            return redirect()->intended('/');
+        }
     }
 }
