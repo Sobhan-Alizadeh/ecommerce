@@ -29,12 +29,15 @@ Route::group([
     Route::get('/sign-up', 'signUp')->withoutMiddleware([StoreIntendedUrl::class]);
     Route::post('/login-check', 'login')->withoutMiddleware([StoreIntendedUrl::class]);
     Route::post('/logout', 'logout')->withoutMiddleware([StoreIntendedUrl::class]);
+
     Route::get('/create', 'create');
     Route::post('/insert', 'insert');
     Route::get('/edit/{id}', 'edit');
     Route::post('/update', 'update');
     Route::get('/delete/{id}', 'delete');
     Route::get('/search', 'search');
+
+    Route::get('/profile', 'showProfile');
 });
 
 

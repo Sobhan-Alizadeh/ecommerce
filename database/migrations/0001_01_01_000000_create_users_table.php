@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->rememberToken();
             $table->integer('role')->default(0)->nullable();
+            $table->text('profile_image')->nullable();
             $table->timestamps();
         });
 

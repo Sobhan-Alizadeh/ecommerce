@@ -26,7 +26,18 @@ class UserController extends Controller
 
     public function insert(Request $request)
     {
-        User::create($request->all());
+        $data = $request->all();
+        if (isset($data['profile_image'])) {
+            $originalProfileImageFileName = $data['profile_image']->getClientOriginalName();
+            $ProfileImageFileName = time() . $originalProfileImageFileName;
+            $ProfileImagePath = $request->file('profile_image')->storeAs(
+                'images/user',
+                $ProfileImageFileName,
+                'public'
+            );
+            $data['profile_image'] = $ProfileImagePath;
+        }
+        User::create($data);
         return redirect('user/list');
     }
 
@@ -36,18 +47,30 @@ class UserController extends Controller
         $roles = Role::all();
         return view('user.edit', ['user' => $user], ['roles' => $roles]);
     }
-    
+
     public function update(Request $request)
     {
+        $data = $request->all();
+        if (isset($data['profile_image'])) {
+            $originalProfileImageFileName = $data['profile_image']->getClientOriginalName();
+            $ProfileImageFileName = time() . $originalProfileImageFileName;
+            $ProfileImagePath = $request->file('profile_image')->storeAs(
+                'images/user',
+                $ProfileImageFileName,
+                'public'
+            );
+            $data['profile_image'] = $ProfileImagePath;
+        }
         $user = User::find($request->id);
         if (!($request->password)) {
             $user->update([
-                $user->name = $request->name,
-                $user->email = $request->email,
-                $user->role = $request->role,
+                $user->name = $data['name'],
+                $user->email = $data['email'],
+                $user->role = $data['role'],
+                $user->profile_image = $data['profile_image'],
             ]);
         } else {
-            $user->update($request->all());
+            $user->update($data);
         }
         return redirect('user/list');
     }
@@ -93,7 +116,6 @@ class UserController extends Controller
         $user = User::where('email', $request->email)->first();
         if ($user && Hash::check($request->password, $user->password)) {
             Auth::login($user);
-            // dd(session()->get('url.intended'));
             return redirect()->intended('/');
         } elseif ($user && !(Hash::check($request->password, $user->password))) {
             return redirect()->back()->with('password-failed', "رمز عبور وارد شده صحیح نمی‌باشد");
@@ -106,5 +128,17 @@ class UserController extends Controller
     {
         Auth::logout();
         return redirect()->back();
+    }
+
+    //--------profile--------
+    public function showProfile()
+    {
+        if (Auth::check()) {
+            $user = Auth::user();
+            $roles = Role::all();
+            return view('user.profile', ["user" => $user], ["roles" => $roles]);
+        } else {
+            return redirect()->intended('/');
+        }
     }
 }
