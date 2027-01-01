@@ -36,9 +36,8 @@ Route::group([
     Route::post('/update', 'update');
     Route::get('/delete/{id}', 'delete');
     Route::get('/search', 'search');
-
-    Route::get('/profile', 'showProfile');
-});
+}); 
+Route::get('/user/profile', [UserController::class, 'showProfile'])->name('profile');
 
 
 Route::group([
