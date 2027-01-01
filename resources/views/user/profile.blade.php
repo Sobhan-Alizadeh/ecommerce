@@ -2,7 +2,7 @@
 @section('title', 'پروفایل کاربر')
 
 @section('panel')
-<div dir="rtl" class="relative isolate min-h-[100vh] overflow-hidden bg-gradient-to-br from-[#d8f3ef] via-[#dce9f8] to-[#f5e8d8] px-4 py-8 sm:px-6 lg:px-8 font-[Yekan_Bakh_FaNum]">
+<div class="relative isolate min-h-[100vh] overflow-hidden bg-gradient-to-br from-[#d8f3ef] via-[#dce9f8] to-[#f5e8d8] px-4 py-8 sm:px-6 lg:px-8 font-[Yekan_Bakh_FaNum]">
     {{-- Background lights --}}
     <div class="pointer-events-none absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-cyan-300/60 blur-[90px]"></div>
     <div class="pointer-events-none absolute -bottom-28 -left-20 -z-10 size-96 rounded-full bg-emerald-300/50 blur-[100px]"></div>
@@ -55,7 +55,7 @@
                     </div>
 
                     <h2 class="max-w-full break-words text-xl font-extrabold text-slate-800">{{ $user->name }}</h2>
-                    <p dir="ltr" class="mt-2 max-w-full break-all text-sm text-slate-600">{{ $user->email }}</p>
+                    <p class="mt-2 max-w-full break-all text-sm text-slate-600">{{ $user->email }}</p>
 
                     <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
                         <span class="rounded-full border border-[#E9255A]/10 bg-[#E9255A]/10 px-3 py-1.5 text-xs font-bold text-[#D91E50]">
@@ -72,16 +72,16 @@
 
                     <div class="my-7 h-px w-full bg-white/70"></div>
 
-                    <div class="grid w-full grid-cols-2 gap-3 text-right">
+                    <div class="grid w-full grid-cols-2 gap-3">
                         <div class="rounded-2xl border border-white/70 bg-white/25 p-3">
-                            <span class="mb-1 block text-[11px] text-slate-500">وضعیت حساب</span>
-                            <span class="flex items-center gap-1.5 text-sm font-bold text-slate-700">
+                            <span class="mb-1 block text-[11px] text-slate-500 text-right">وضعیت حساب</span>
+                            <span class="flex justify-center items-center gap-1.5 text-sm font-bold text-slate-700 text-center">
                                 <span class="size-2 rounded-full bg-emerald-400"></span>
                                 ثبت‌شده
                             </span>
                         </div>
                         <div class="rounded-2xl border border-white/70 bg-white/25 p-3">
-                            <span class="mb-1 block text-[11px] text-slate-500">شناسه</span>
+                            <span class="mb-1 block text-[11px] text-slate-500 text-right">شناسه</span>
                             <span class="text-sm font-bold text-slate-700">#{{ $user->id }}</span>
                         </div>
                     </div>
@@ -105,20 +105,20 @@
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div class="rounded-2xl border border-white/80 bg-white/35 p-4 transition hover:bg-white/50">
                         <span class="mb-2 block text-xs text-slate-500">نام و نام خانوادگی</span>
-                        <span class="block break-words text-sm font-bold text-slate-800">{{ $user->name ?: '—' }}</span>
+                        <span class="block text-center break-words text-sm font-bold text-slate-800">{{ $user->name ?: '—' }}</span>
                     </div>
                     <div class="rounded-2xl border border-white/80 bg-white/35 p-4 transition hover:bg-white/50">
                         <span class="mb-2 block text-xs text-slate-500">شناسه کاربر</span>
-                        <span dir="ltr" class="block text-right text-sm font-bold text-slate-800">#{{ $user->id }}</span>
+                        <span class="block text-center text-sm font-bold text-slate-800">#{{ $user->id }}</span>
                     </div>
                     <div class="rounded-2xl border border-white/80 bg-white/35 p-4 transition hover:bg-white/50">
                         <span class="mb-2 block text-xs text-slate-500">آدرس ایمیل</span>
-                        <span dir="ltr" class="block break-all text-left text-sm font-bold text-slate-800">{{ $user->email ?: '—' }}</span>
+                        <span class="block break-all text-center text-sm font-bold text-slate-800">{{ $user->email ?: '—' }}</span>
                     </div>
                     @if(!empty($user->phone))
                     <div class="rounded-2xl border border-white/80 bg-white/35 p-4 transition hover:bg-white/50">
                         <span class="mb-2 block text-xs text-slate-500">شماره موبایل</span>
-                        <span dir="ltr" class="block text-right text-sm font-bold text-slate-800">{{ $user->phone }}</span>
+                        <span class="block text-center text-sm font-bold text-slate-800">{{ $user->phone }}</span>
                     </div>
                     @endif
                 </div>
@@ -138,20 +138,32 @@
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div class="rounded-2xl border border-white/80 bg-white/35 p-4">
                         <span class="mb-2 block text-xs text-slate-500">سطح دسترسی</span>
-                        <span class="inline-flex rounded-full border border-[#E9255A]/10 bg-[#E9255A]/10 px-3 py-1.5 text-xs font-bold text-[#D91E50]">
-                            @forelse($roles as $role)
-                                @if($user->role == $role->id)
-                                    {{ $role->name }}
-                                    @break
-                                @endif
-                            @empty
-                                —
-                            @endforelse
+                        <span class="flex justify-center items-center">
+                            <div class="inline-flex rounded-full border border-[#E9255A]/10 bg-[#E9255A]/10 px-3 py-1.5 text-xs font-bold text-[#D91E50]">
+                                @forelse($roles as $role)
+                                    @if($user->role == $role->id)
+                                        {{ $role->name }}
+                                        @break
+                                    @endif
+                                @empty
+                                    —
+                                @endforelse
+                            </div>
                         </span>
                     </div>
                     <div class="rounded-2xl border border-white/80 bg-white/35 p-4">
                         <span class="mb-2 block text-xs text-slate-500">تاریخ عضویت</span>
-                        <span dir="ltr" class="block text-sm font-bold text-slate-800">{{ $user->created_at ?? '—' }}</span>
+                        @if($user->created_at)
+                        @php
+                        $created_at = explode(' ', $user->created_at);
+                        $date = explode('-', $created_at[0]);
+                        $formatedDate = implode('/', $date);
+                        @endphp
+                        <span class="block text-center text-sm font-bold text-slate-800">{{ $formatedDate }}</span>
+                        <span class="block text-center text-sm font-bold text-slate-800">{{ $created_at[1] }}</span>
+                        @else
+                        <span class="block text-center text-sm font-bold text-slate-800">{{ '—' }}</span>
+                        @endif
                     </div>
                 </div>
 
